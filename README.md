@@ -1,4 +1,4 @@
-# BeforeYouPromise — Phases 1–2
+# BeforeYouPromise — Phases 1–3
 
 > Know what you can safely promise.
 
@@ -20,7 +20,8 @@ must be supplied as operational inputs.
 There is no frontend implementation or design artifact in this repository. No frontend was
 created, replaced, or redesigned. The current implementation is a FastAPI backend, canonical
 data ingestion, immutable production-state representation, OR-Tools CP-SAT feasibility solver,
-and an offline processing-time model comparison. The complete inspection is in
+an offline processing-time model comparison, and uncertainty-aware offline inference. The complete
+inspection is in
 [`docs/REPOSITORY_INSPECTION.md`](docs/REPOSITORY_INSPECTION.md).
 
 ## Phase 1 architecture
@@ -87,13 +88,27 @@ Train and persist artifacts:
 .\.venv\Scripts\python.exe -m ai.training.run
 ```
 
-Run the offline inference example:
+Phase 2 selects and persists the point-prediction model. Phase 3 calibration must be run before
+offline inference:
 
 ```powershell
+.\.venv\Scripts\python.exe -m ai.training.uncertainty_run
 .\.venv\Scripts\python.exe -m ai.inference.run --quantity 480 --product-family A --workcenter M1
 ```
 
 The model is not connected to FastAPI or any UI.
+
+## Phase 3 uncertainty-aware inference
+
+Phase 3 adds an 80% leave-one-out residual interval, confidence labels, distribution checks, and
+a visible low-confidence fallback. Methodology and limitations are documented in
+[`docs/PHASE3_UNCERTAINTY.md`](docs/PHASE3_UNCERTAINTY.md).
+
+Every offline response includes the point estimate, lower and upper bounds, nominal coverage,
+confidence label, comparable-row count, triggered guardrails, and warnings. Unseen categories,
+strong numeric outliers, insufficient comparable history, or an excessively wide interval force
+`LOW` confidence. The fallback requires manual review and exposes the upper interval bound as a
+conservative processing-time value.
 
 ## Setup and run
 
@@ -158,9 +173,11 @@ is used.
   other CP-SAT infeasibility uses the solver constraint-family diagnostic.
 - Model comparison uses eight simulated historical jobs and a two-row holdout; metrics cannot
   establish production generalization.
+- Uncertainty calibration uses the same eight simulated jobs; its nominal 80% interval has no
+  claimed formal coverage after model selection.
 
-## Phase 2 stop boundary
+## Phase 3 stop boundary
 
-Offline baseline/model comparison ends here. There is no API/UI model integration, uncertainty
-estimation, out-of-distribution decision guardrail, scenario generation, ranking, or automated
-recommendation. The persisted demo model requires manual review and is not production-approved.
+Offline uncertainty-aware inference ends here. There is no API/UI model integration, scheduler
+integration, scenario generation, ranking, or automated recommendation. The persisted demo model
+and calibration require manual review and are not production-approved.

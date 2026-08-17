@@ -6,7 +6,6 @@ from pathlib import Path
 import pytest
 
 from ai.features.processing_time import FEATURE_COLUMNS, TARGET_COLUMN, analyze_leakage
-from ai.inference.processing_time import ProcessingTimePredictor
 from ai.preprocessing.ingestion import read_operational_file
 from ai.training.model_comparison import (
     ComparisonConfig,
@@ -59,7 +58,7 @@ def test_all_required_candidates_are_declared_before_evaluation() -> None:
     }
 
 
-def test_comparison_persists_complete_artifact_set_and_supports_inference(
+def test_comparison_persists_complete_phase2_artifact_set(
     tmp_path: Path,
 ) -> None:
     artifacts = tmp_path / "artifacts"
@@ -84,16 +83,6 @@ def test_comparison_persists_complete_artifact_set_and_supports_inference(
     assert metadata["selected_model"] == summary.selected_model
     assert metadata["optional_candidates"]["xgboost"]["included"] is False
     assert metadata["optional_candidates"]["catboost"]["included"] is False
-
-    prediction = ProcessingTimePredictor(artifacts).predict(
-        quantity=480,
-        product_family="A",
-        workcenter="M1",
-    )
-    assert prediction.predicted_processing_time > 0
-    assert prediction.selected_model == summary.selected_model
-    assert prediction.warnings
-
 
 def test_current_state_dataset_is_not_eligible_for_training(tmp_path: Path) -> None:
     with pytest.raises(ValueError, match="completed jobs"):
