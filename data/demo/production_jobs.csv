@@ -1,0 +1,12 @@
+order_id,product_family,quantity,due_date,workcenter,status,processing_time,release_date,setup_family,priority
+HIST-A-001,A,400,2026-07-10,M1,completed,10,2026-07-08,A,2
+HIST-A-002,A,500,2026-07-17,M1,completed,12,2026-07-15,A,2
+HIST-A-003,A,450,2026-07-24,M1,completed,11,2026-07-22,A,2
+HIST-A-004,A,520,2026-07-31,M1,completed,13,2026-07-29,A,2
+HIST-B-001,B,300,2026-07-09,M2,completed,7,2026-07-08,B,2
+HIST-B-002,B,350,2026-07-16,M2,completed,8,2026-07-15,B,2
+HIST-B-003,B,280,2026-07-23,M2,completed,6,2026-07-22,B,2
+HIST-B-004,B,360,2026-07-30,M2,completed,9,2026-07-29,B,2
+ORD-1001,A,300,2026-08-18,M1,active,8,2026-08-17,A,1
+ORD-1002,A,500,2026-08-21,M1,queued,12,2026-08-17,A,2
+ORD-2001,B,400,2026-08-20,M2,active,10,2026-08-17,B,1

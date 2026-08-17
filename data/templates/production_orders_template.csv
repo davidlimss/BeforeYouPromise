@@ -1,0 +1,2 @@
+order_id,product_family,quantity,due_date,workcenter,status,processing_time,release_date,setup_family,priority
+ORDER-001,A,100,2026-08-21,M1,queued,8,2026-08-17,A,2

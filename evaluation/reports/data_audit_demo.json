@@ -1,0 +1,98 @@
+{
+  "source": "data/demo/production_jobs.csv",
+  "data_classification": "SIMULATED_DEMO",
+  "generated_at_utc": "2026-08-17T04:42:58.674992+00:00",
+  "shape": {
+    "rows": 11,
+    "columns": 10
+  },
+  "dtypes": {
+    "order_id": "string",
+    "product_family": "string",
+    "quantity": "int64",
+    "due_date": "object",
+    "workcenter": "string",
+    "status": "object",
+    "processing_time": "int64",
+    "release_date": "object",
+    "setup_family": "string",
+    "priority": "int64"
+  },
+  "missing_values": {
+    "order_id": {
+      "count": 0,
+      "percent": 0.0
+    },
+    "product_family": {
+      "count": 0,
+      "percent": 0.0
+    },
+    "quantity": {
+      "count": 0,
+      "percent": 0.0
+    },
+    "due_date": {
+      "count": 0,
+      "percent": 0.0
+    },
+    "workcenter": {
+      "count": 0,
+      "percent": 0.0
+    },
+    "status": {
+      "count": 0,
+      "percent": 0.0
+    },
+    "processing_time": {
+      "count": 0,
+      "percent": 0.0
+    },
+    "release_date": {
+      "count": 0,
+      "percent": 0.0
+    },
+    "setup_family": {
+      "count": 0,
+      "percent": 0.0
+    },
+    "priority": {
+      "count": 0,
+      "percent": 0.0
+    }
+  },
+  "duplicate_rows": 0,
+  "impossible_values": {
+    "quantity_non_positive": 0,
+    "processing_time_non_positive": 0,
+    "due_before_release": 0,
+    "unparseable_due_date": 0
+  },
+  "target_distribution": {
+    "scope": "completed_jobs",
+    "count": 8,
+    "mean": 9.5,
+    "median": 9.5,
+    "standard_deviation": 2.4495,
+    "minimum": 6.0,
+    "maximum": 13.0
+  },
+  "categorical_cardinality": {
+    "product_family": 2,
+    "workcenter": 2,
+    "status": 3,
+    "setup_family": 2
+  },
+  "leakage_candidates": [],
+  "temporal_leakage_assessment": [
+    "Rows represent jobs over time; random train/test splitting could leak later operating conditions.",
+    "Use release_date as the preferred chronological split key, with due_date only as a documented fallback.",
+    "processing_time is the prediction target and must never be included as an inference feature."
+  ],
+  "transformations": [
+    "Trimmed spreadsheet column names.",
+    "Mapped company columns to the canonical operational schema.",
+    "Parsed quantity, processing time, and priority as numeric values.",
+    "Parsed release and due dates without using future outcome fields.",
+    "Normalized supported production status labels."
+  ]
+}

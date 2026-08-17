@@ -1,0 +1,29 @@
+{
+  "split_strategy": "chronological_by_release_date",
+  "temporal_test_fraction": 0.25,
+  "train_rows": 6,
+  "test_rows": 2,
+  "features": [
+    "product_family"
+  ],
+  "target": "processing_time",
+  "results": {
+    "global_mean": {
+      "mae": 2.0,
+      "rmse": 2.8284
+    },
+    "global_median": {
+      "mae": 2.0,
+      "rmse": 2.8284
+    },
+    "product_family_mean": {
+      "mae": 2.0,
+      "rmse": 2.0
+    },
+    "product_family_median": {
+      "mae": 2.0,
+      "rmse": 2.0
+    }
+  },
+  "note": "Metrics describe the explicitly simulated demo dataset only."
+}
