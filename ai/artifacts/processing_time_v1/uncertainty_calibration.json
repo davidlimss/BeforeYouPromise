@@ -1,0 +1,168 @@
+{
+  "schema_version": "processing-time-uncertainty-v1",
+  "generated_at_utc": "2026-08-17T05:23:54.311616+00:00",
+  "method": "leave_one_out_absolute_residual_interval",
+  "nominal_coverage": 0.8,
+  "coverage_statement": "Empirical finite-sample interval only. Formal marginal coverage is not claimed because the same eight-row demo history influenced Phase 2 model selection.",
+  "selected_model": "linear_regression",
+  "dataset_sha256": "a2ae4cc7e0c239493a6cf50af3a0688b9db81625b040020d2ffa690e478c46c8",
+  "phase2_metadata_sha256": "0a644ba28ad44017d1aeff6595d142f679854a761bf1ce5d19c370f1e8c6d084",
+  "calibration_rows": 8,
+  "finite_sample_rank": 8,
+  "global_interval_radius": 0.7804878048780495,
+  "known_categories": {
+    "product_family": [
+      "A",
+      "B"
+    ],
+    "workcenter": [
+      "M1",
+      "M2"
+    ]
+  },
+  "numeric_reference": {
+    "quantity": {
+      "observed_min": 280.0,
+      "observed_max": 520.0,
+      "first_quartile": 337.5,
+      "third_quartile": 462.5,
+      "iqr": 125.0,
+      "strong_ood_lower_bound": 0.0,
+      "strong_ood_upper_bound": 837.5
+    }
+  },
+  "comparable_groups": [
+    {
+      "categories": {
+        "product_family": "A",
+        "workcenter": "M1"
+      },
+      "row_count": 4,
+      "finite_sample_rank": 4,
+      "interval_radius": 0.7349823321554769,
+      "interval_source": "comparable_group",
+      "numeric_reference": {
+        "quantity": {
+          "observed_min": 400.0,
+          "observed_max": 520.0,
+          "first_quartile": 437.5,
+          "third_quartile": 505.0,
+          "iqr": 67.5,
+          "strong_ood_lower_bound": 235.0,
+          "strong_ood_upper_bound": 707.5
+        }
+      }
+    },
+    {
+      "categories": {
+        "product_family": "B",
+        "workcenter": "M2"
+      },
+      "row_count": 4,
+      "finite_sample_rank": 4,
+      "interval_radius": 0.7804878048780495,
+      "interval_source": "comparable_group",
+      "numeric_reference": {
+        "quantity": {
+          "observed_min": 280.0,
+          "observed_max": 360.0,
+          "first_quartile": 295.0,
+          "third_quartile": 352.5,
+          "iqr": 57.5,
+          "strong_ood_lower_bound": 122.5,
+          "strong_ood_upper_bound": 525.0
+        }
+      }
+    }
+  ],
+  "residual_records": [
+    {
+      "order_id": "HIST-A-001",
+      "quantity": 400.0,
+      "product_family": "A",
+      "workcenter": "M1",
+      "actual_processing_time": 10.0,
+      "loo_predicted_processing_time": 9.265017667844523,
+      "absolute_residual": 0.7349823321554769
+    },
+    {
+      "order_id": "HIST-A-002",
+      "quantity": 500.0,
+      "product_family": "A",
+      "workcenter": "M1",
+      "actual_processing_time": 12.0,
+      "loo_predicted_processing_time": 12.545067423704754,
+      "absolute_residual": 0.5450674237047544
+    },
+    {
+      "order_id": "HIST-A-003",
+      "quantity": 450.0,
+      "product_family": "A",
+      "workcenter": "M1",
+      "actual_processing_time": 11.0,
+      "loo_predicted_processing_time": 11.047089601046434,
+      "absolute_residual": 0.04708960104643367
+    },
+    {
+      "order_id": "HIST-A-004",
+      "quantity": 520.0,
+      "product_family": "A",
+      "workcenter": "M1",
+      "actual_processing_time": 13.0,
+      "loo_predicted_processing_time": 12.810026385224274,
+      "absolute_residual": 0.1899736147757256
+    },
+    {
+      "order_id": "HIST-B-001",
+      "quantity": 300.0,
+      "product_family": "B",
+      "workcenter": "M2",
+      "actual_processing_time": 7.0,
+      "loo_predicted_processing_time": 6.861055444221778,
+      "absolute_residual": 0.13894455577822207
+    },
+    {
+      "order_id": "HIST-B-002",
+      "quantity": 350.0,
+      "product_family": "B",
+      "workcenter": "M2",
+      "actual_processing_time": 8.0,
+      "loo_predicted_processing_time": 8.334934797529169,
+      "absolute_residual": 0.33493479752916855
+    },
+    {
+      "order_id": "HIST-B-003",
+      "quantity": 280.0,
+      "product_family": "B",
+      "workcenter": "M2",
+      "actual_processing_time": 6.0,
+      "loo_predicted_processing_time": 6.602017067494181,
+      "absolute_residual": 0.6020170674941809
+    },
+    {
+      "order_id": "HIST-B-004",
+      "quantity": 360.0,
+      "product_family": "B",
+      "workcenter": "M2",
+      "actual_processing_time": 9.0,
+      "loo_predicted_processing_time": 8.21951219512195,
+      "absolute_residual": 0.7804878048780495
+    }
+  ],
+  "guardrail_policy": {
+    "minimum_comparable_rows": 4,
+    "strong_ood_iqr_multiplier": 3.0,
+    "maximum_relative_interval_width": 0.5,
+    "high_confidence_minimum_calibration_rows": 30,
+    "high_confidence_minimum_comparable_rows": 10,
+    "low_confidence_fallback": "Require manual review and expose the interval upper bound as the conservative processing-time fallback."
+  },
+  "training_code_git_commit": "c6d14e5a29442f6ac02564643a1a3bf63ac55c7a",
+  "working_tree_dirty_at_start": false,
+  "limitations": [
+    "Calibration contains only eight simulated jobs.",
+    "Leave-one-out residual intervals do not model heteroscedasticity reliably at this sample size.",
+    "Categorical comparability requires an exact product-family/workcenter pair.",
+    "No automatic operational decision is authorized by this demo calibration."
+  ]
+}
