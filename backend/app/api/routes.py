@@ -8,7 +8,7 @@ import logging
 from fastapi import APIRouter, File, Form, HTTPException, Request, UploadFile, status
 
 from ai.preprocessing.ingestion import DataValidationError, read_operational_file
-from ai.preprocessing.schema import CANONICAL_COLUMNS
+from ai.preprocessing.schema import ACTIVE_STATUSES, CANONICAL_COLUMNS
 from backend.app.schemas.ingestion import IngestionResponse
 from backend.app.schemas.orders import AnalyzeOrderRequest, AnalyzeOrderResponse
 from backend.app.services.analysis import AnalyzeOrderService
@@ -61,6 +61,11 @@ async def upload_production_data(
         dataset_id=dataset_id,
         filename=filename,
         row_count=len(ingestion.frame),
+        active_order_count=int(ingestion.frame["status"].isin(ACTIVE_STATUSES).sum()),
+        workcenters=sorted(ingestion.frame["workcenter"].dropna().astype(str).unique()),
+        product_families=sorted(
+            ingestion.frame["product_family"].dropna().astype(str).unique()
+        ),
         mapped_columns=ingestion.mapping,
         ignored_columns=ingestion.ignored_columns,
         canonical_columns=list(CANONICAL_COLUMNS),

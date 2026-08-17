@@ -26,6 +26,7 @@ dev = [
   "httpx>=0.27,<1",
   "pytest>=8.3,<9",
   "pytest-cov>=6,<7",
+  "selenium>=4.29,<5",
 ]
 
 [tool.setuptools.packages.find]

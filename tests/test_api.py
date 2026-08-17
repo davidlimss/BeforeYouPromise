@@ -9,6 +9,9 @@ def _upload(client: TestClient, demo_csv: bytes) -> str:
         files={"file": ("production_jobs.csv", demo_csv, "text/csv")},
     )
     assert response.status_code == 201, response.text
+    assert response.json()["active_order_count"] == 3
+    assert response.json()["workcenters"] == ["M1", "M2"]
+    assert response.json()["product_families"] == ["A", "B"]
     assert response.json()["canonical_columns"] == [
         "order_id",
         "product_family",

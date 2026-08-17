@@ -1,4 +1,4 @@
-# BeforeYouPromise — Phases 1–5
+# BeforeYouPromise — Phases 1–5 with frontend integration
 
 > Know what you can safely promise.
 
@@ -17,11 +17,11 @@ must be supplied as operational inputs.
 
 ## Repository status
 
-There is no frontend implementation or design artifact in this repository. No frontend was
-created, replaced, or redesigned. The current implementation is a FastAPI backend, canonical
-data ingestion, immutable production-state representation, OR-Tools CP-SAT feasibility solver,
-an offline processing-time model comparison, uncertainty-aware inference, and protected CP-SAT
-production feasibility. The complete inspection is in
+The approved three-screen manufacturing UI is integrated as a lightweight same-origin frontend;
+its layout and design tokens are preserved rather than replaced. The application also includes a
+FastAPI backend, canonical data ingestion, immutable production-state representation, OR-Tools
+CP-SAT feasibility solver, offline processing-time model comparison, uncertainty-aware inference,
+protected production feasibility, and ranked promise alternatives. The initial inspection is in
 [`docs/REPOSITORY_INSPECTION.md`](docs/REPOSITORY_INSPECTION.md).
 
 ## Phase 1 architecture
@@ -151,9 +151,25 @@ The response distinguishes `SAFE_TO_PROMISE`, `PROMISE_WITH_CHANGES`,
 `DONT_PROMISE_THIS_DATE`, and `LOW_CONFIDENCE`. It includes the original requested result, selected
 recommendation, ranked evaluations, skipped-scenario reasons, and the exact business ranking rules.
 
+## Approved frontend integration
+
+The browser journey at `/` maps directly to the existing API:
+
+```text
+upload CSV/XLSX → review production summary → enter customer order
+→ check before promising → decision → recommendation
+→ optional alternatives / collapsed technical analysis
+```
+
+The UI implements loading, inline validation, safe API errors, empty upload state, all four decision
+states, optional alternatives, keyboard focus, and responsive layouts. Technical analysis uses a
+native disclosure and is closed by default. Integration details are documented in
+[`docs/FRONTEND_INTEGRATION.md`](docs/FRONTEND_INTEGRATION.md).
+
 ## Setup and run
 
-Python 3.12 or newer is required.
+Python 3.12 or newer is required. Node.js is used only for frontend unit tests; the application
+itself has no Node.js runtime or build requirement.
 
 ```powershell
 python -m venv .venv
@@ -162,7 +178,7 @@ python -m pip install -r requirements-dev.txt
 uvicorn backend.app.main:app --reload
 ```
 
-The API is then available at `http://127.0.0.1:8000`; OpenAPI is at `/docs`.
+The UI is then available at `http://127.0.0.1:8000`; OpenAPI is at `/docs`.
 
 Docker is optional:
 
@@ -201,11 +217,18 @@ is used.
 
 ```powershell
 .\.venv\Scripts\python.exe -m pytest
+node --test frontend/tests/*.test.mjs
+```
+
+Optional headless-Chrome journey and screenshot QA:
+
+```powershell
+.\.venv\Scripts\python.exe scripts\frontend_browser_smoke.py
 ```
 
 ## Current limitations
 
-- No real manufacturing dataset or frontend is present.
+- No real manufacturing dataset is present.
 - The latest-upload pointer is process-global and not tenant-safe.
 - Capacity is uniform per weekday; resource-specific shifts, holidays, and downtime are absent.
 - Active jobs are re-sequenced because no frozen execution plan or progress percentage exists.
@@ -222,8 +245,9 @@ is used.
 - Alternative searches are bounded and test one change lever at a time; partial-delivery lot and
   packaging constraints are not present in the current schema.
 
-## Phase 5 stop boundary
+## Frontend integration boundary
 
-Ranked promise-scenario generation ends here. There is no frontend integration, combined-lever
-search, commercial approval workflow, or automatic customer communication. The persisted demo
-model and calibration require manual review and are not production-approved.
+The approved UI is connected through decision review. There is no combined-lever search,
+authentication or tenant separation, commercial approval workflow, production-system write-back,
+or automatic customer communication. Selecting a recommendation records only a browser-side note.
+The persisted demo model and calibration require manual review and are not production-approved.

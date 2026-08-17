@@ -9,6 +9,9 @@ class IngestionResponse(BaseModel):
     dataset_id: str
     filename: str
     row_count: int = Field(ge=1)
+    active_order_count: int = Field(ge=0)
+    workcenters: list[str]
+    product_families: list[str]
     mapped_columns: dict[str, str]
     ignored_columns: list[str]
     canonical_columns: list[str]

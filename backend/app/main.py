@@ -3,10 +3,12 @@
 from __future__ import annotations
 
 import logging
+from pathlib import Path
 
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
-from fastapi.responses import JSONResponse
+from fastapi.responses import FileResponse, JSONResponse
+from fastapi.staticfiles import StaticFiles
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from ai.preprocessing.ingestion import DataValidationError
@@ -29,6 +31,17 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     application.state.settings = resolved_settings
     application.state.dataset_store = LocalDatasetStore(resolved_settings.data_dir)
     application.include_router(router)
+
+    frontend_dir = Path(__file__).resolve().parents[2] / "frontend"
+    application.mount(
+        "/static",
+        StaticFiles(directory=frontend_dir),
+        name="static",
+    )
+
+    @application.get("/", include_in_schema=False)
+    def frontend() -> FileResponse:
+        return FileResponse(frontend_dir / "index.html")
 
     @application.exception_handler(DataValidationError)
     async def data_validation_error_handler(
