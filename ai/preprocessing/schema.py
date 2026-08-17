@@ -4,6 +4,55 @@ from __future__ import annotations
 
 import re
 import unicodedata
+from datetime import date
+from enum import StrEnum
+
+from pydantic import BaseModel, ConfigDict, Field, model_validator
+
+
+class ProductionStatus(StrEnum):
+    ACTIVE = "active"
+    QUEUED = "queued"
+    RELEASED = "released"
+    PENDING = "pending"
+    COMPLETED = "completed"
+    CANCELLED = "cancelled"
+
+
+ACTIVE_STATUSES: frozenset[str] = frozenset(
+    {
+        ProductionStatus.ACTIVE.value,
+        ProductionStatus.QUEUED.value,
+        ProductionStatus.RELEASED.value,
+        ProductionStatus.PENDING.value,
+    }
+)
+
+
+class CanonicalProductionRecord(BaseModel):
+    """One validated operational record in canonical units."""
+
+    model_config = ConfigDict(str_strip_whitespace=True)
+
+    order_id: str = Field(min_length=1, max_length=100)
+    product_family: str = Field(min_length=1, max_length=100)
+    quantity: float = Field(gt=0)
+    due_date: date
+    workcenter: str = Field(min_length=1, max_length=100)
+    status: ProductionStatus
+    processing_time: float | None = Field(default=None, gt=0)
+    release_date: date | None = None
+    setup_family: str | None = Field(default=None, max_length=100)
+    priority: int = Field(default=1, ge=1)
+
+    @model_validator(mode="after")
+    def validate_schedule_inputs(self) -> "CanonicalProductionRecord":
+        if self.release_date is not None and self.due_date < self.release_date:
+            raise ValueError("due_date cannot be before release_date")
+        if self.status.value in ACTIVE_STATUSES and self.processing_time is None:
+            raise ValueError("processing_time is required for schedulable current jobs")
+        return self
+
 
 CANONICAL_COLUMNS: tuple[str, ...] = (
     "order_id",
@@ -95,8 +144,6 @@ STATUS_ALIASES: dict[str, str] = {
     "canceled": "cancelled",
     "batal": "cancelled",
 }
-
-ACTIVE_STATUSES: frozenset[str] = frozenset({"active", "queued", "released", "pending"})
 
 
 def normalize_label(value: object) -> str:

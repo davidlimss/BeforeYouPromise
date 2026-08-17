@@ -2,8 +2,6 @@
 
 from __future__ import annotations
 
-from typing import Any
-
 from pydantic import BaseModel, Field
 
 
@@ -13,7 +11,7 @@ class IngestionResponse(BaseModel):
     row_count: int = Field(ge=1)
     mapped_columns: dict[str, str]
     ignored_columns: list[str]
-    audit: dict[str, Any]
+    canonical_columns: list[str]
 
 
 class ErrorDetail(BaseModel):

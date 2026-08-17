@@ -46,4 +46,4 @@ keeps existing commitments ahead of the incoming job while all due dates remain 
 - `UNKNOWN`: no feasible incumbent was found within the timeout; never treated as safe.
 
 This model does not yet include setup transitions, machine alternatives, overtime,
-partial delivery, frozen operations, or uncertainty bounds.
+partial delivery, frozen operations, uncertainty bounds, or any ML-derived duration.

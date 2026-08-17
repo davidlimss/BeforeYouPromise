@@ -16,7 +16,6 @@ def client(tmp_path: Path) -> TestClient:
         daily_capacity_hours=8,
         solver_timeout_seconds=2,
         solver_random_seed=42,
-        minimum_comparable_jobs=2,
     )
     with TestClient(create_app(settings)) as test_client:
         yield test_client

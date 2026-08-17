@@ -9,5 +9,3 @@ htmlcov/
 .env
 data/processed/*
 !data/processed/.gitkeep
-ai/artifacts/*
-!ai/artifacts/.gitkeep

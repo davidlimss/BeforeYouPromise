@@ -14,7 +14,6 @@ class Settings:
     daily_capacity_hours: int = 8
     solver_timeout_seconds: float = 5.0
     solver_random_seed: int = 42
-    minimum_comparable_jobs: int = 2
     maximum_upload_bytes: int = 10 * 1024 * 1024
     timezone_name: str = "Asia/Jakarta"
 
@@ -23,8 +22,6 @@ class Settings:
             raise ValueError("BYP_DAILY_CAPACITY_HOURS must be positive.")
         if self.solver_timeout_seconds <= 0:
             raise ValueError("BYP_SOLVER_TIMEOUT_SECONDS must be positive.")
-        if self.minimum_comparable_jobs <= 0:
-            raise ValueError("BYP_MINIMUM_COMPARABLE_JOBS must be positive.")
         if self.maximum_upload_bytes <= 0:
             raise ValueError("BYP_MAXIMUM_UPLOAD_BYTES must be positive.")
         ZoneInfo(self.timezone_name)
@@ -36,7 +33,6 @@ class Settings:
             daily_capacity_hours=int(os.getenv("BYP_DAILY_CAPACITY_HOURS", "8")),
             solver_timeout_seconds=float(os.getenv("BYP_SOLVER_TIMEOUT_SECONDS", "5")),
             solver_random_seed=int(os.getenv("BYP_SOLVER_RANDOM_SEED", "42")),
-            minimum_comparable_jobs=int(os.getenv("BYP_MINIMUM_COMPARABLE_JOBS", "2")),
             maximum_upload_bytes=int(os.getenv("BYP_MAXIMUM_UPLOAD_BYTES", str(10 * 1024 * 1024))),
             timezone_name=os.getenv("BYP_TIMEZONE", "Asia/Jakarta"),
         )

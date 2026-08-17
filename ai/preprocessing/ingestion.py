@@ -11,8 +11,10 @@ from typing import Any, Mapping
 import pandas as pd
 
 from ai.preprocessing.schema import (
+    ACTIVE_STATUSES,
     ALIAS_TO_CANONICAL,
     CANONICAL_COLUMNS,
+    CanonicalProductionRecord,
     REQUIRED_COLUMNS,
     STATUS_ALIASES,
     normalize_label,
@@ -46,6 +48,7 @@ class IngestionResult:
     """Canonical frame plus the trace of mapping transformations."""
 
     frame: pd.DataFrame
+    records: tuple[CanonicalProductionRecord, ...]
     mapping: dict[str, str]
     ignored_columns: list[str]
     transformations: list[str]
@@ -67,11 +70,9 @@ def read_operational_file(
             raw = pd.read_csv(BytesIO(content), encoding="utf-8-sig")
         elif suffix == ".xlsx":
             raw = pd.read_excel(BytesIO(content), engine="openpyxl")
-        elif suffix == ".xls":
-            raw = pd.read_excel(BytesIO(content), engine="xlrd")
         else:
             raise DataValidationError(
-                "Unsupported file type. Upload a .csv, .xlsx, or .xls file."
+                "Unsupported file type. Upload a .csv or .xlsx file."
             )
     except DataValidationError:
         raise
@@ -177,7 +178,16 @@ def canonicalize_dataframe(
         "Parsed release and due dates without using future outcome fields.",
         "Normalized supported production status labels.",
     ]
-    return IngestionResult(canonical, mapping, ignored, transformations)
+    records = tuple(
+        CanonicalProductionRecord.model_validate(
+            {
+                column: None if pd.isna(value) else value
+                for column, value in row.items()
+            }
+        )
+        for row in canonical.to_dict(orient="records")
+    )
+    return IngestionResult(canonical, records, mapping, ignored, transformations)
 
 
 def _coerce_and_validate_values(frame: pd.DataFrame) -> list[ValidationIssue]:
@@ -232,8 +242,12 @@ def _coerce_and_validate_values(frame: pd.DataFrame) -> list[ValidationIssue]:
             )
         )
 
-    frame["priority"] = pd.to_numeric(frame["priority"], errors="coerce").fillna(1).astype(int)
-    invalid_priority = frame["priority"].le(0)
+    raw_priority = frame["priority"]
+    parsed_priority = pd.to_numeric(raw_priority, errors="coerce")
+    invalid_priority = raw_priority.notna() & (
+        parsed_priority.isna() | parsed_priority.le(0) | parsed_priority.mod(1).ne(0)
+    )
+    frame["priority"] = parsed_priority.mask(invalid_priority).fillna(1).astype(int)
     if invalid_priority.any():
         issues.append(
             ValidationIssue(
@@ -284,6 +298,21 @@ def _coerce_and_validate_values(frame: pd.DataFrame) -> list[ValidationIssue]:
                     "Unsupported status values: "
                     + ", ".join(unknown)
                     + ". Use active, queued, released, pending, completed, or cancelled."
+                ),
+            )
+        )
+
+    missing_active_duration = frame["status"].isin(ACTIVE_STATUSES) & frame[
+        "processing_time"
+    ].isna()
+    if missing_active_duration.any():
+        issues.append(
+            ValidationIssue(
+                code="MISSING_ACTIVE_PROCESSING_TIME",
+                column="processing_time",
+                message=(
+                    "Remaining processing time is required for current jobs in rows "
+                    f"{_row_numbers(missing_active_duration)}. Phase 1 does not estimate it."
                 ),
             )
         )

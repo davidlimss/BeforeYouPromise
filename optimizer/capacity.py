@@ -5,7 +5,6 @@ from __future__ import annotations
 from dataclasses import dataclass
 from datetime import date, timedelta
 from math import ceil
-from typing import Callable
 
 import pandas as pd
 
@@ -23,18 +22,25 @@ class ProductionJob:
     release_date: date
     priority: int = 1
     is_incoming: bool = False
-    processing_time_source: str = "provided"
+
+
+@dataclass(frozen=True)
+class WorkcenterState:
+    workcenter: str
+    active_order_ids: tuple[str, ...]
+    remaining_processing_hours: int
 
 
 @dataclass(frozen=True)
 class ProductionState:
     planning_date: date
     active_jobs: tuple[ProductionJob, ...]
-    workcenters: tuple[str, ...]
+    workcenters: tuple[WorkcenterState, ...]
     daily_capacity_hours: int
 
 
-DurationPredictor = Callable[[str], tuple[float, str]]
+class ProductionStateError(ValueError):
+    """Current production data cannot form a deterministic scheduling state."""
 
 
 class ProductionStateBuilder:
@@ -50,19 +56,15 @@ class ProductionStateBuilder:
         frame: pd.DataFrame,
         *,
         planning_date: date,
-        duration_predictor: DurationPredictor | None = None,
     ) -> ProductionState:
         active = frame.loc[frame["status"].isin(ACTIVE_STATUSES)].copy()
         jobs: list[ProductionJob] = []
         for row in active.to_dict(orient="records"):
             raw_duration = row.get("processing_time")
-            source = "provided"
             if pd.isna(raw_duration):
-                if duration_predictor is None:
-                    raise ValueError(
-                        f"Active order '{row['order_id']}' has no processing time and no baseline is available."
-                    )
-                raw_duration, source = duration_predictor(str(row["product_family"]))
+                raise ProductionStateError(
+                    f"Active order '{row['order_id']}' has no remaining processing time."
+                )
 
             raw_release = row.get("release_date")
             release = planning_date if pd.isna(raw_release) else _as_date(raw_release)
@@ -76,14 +78,26 @@ class ProductionStateBuilder:
                     processing_hours=ceil(float(raw_duration)),
                     release_date=max(release, planning_date),
                     priority=max(1, int(row.get("priority") or 1)),
-                    processing_time_source=source,
                 )
             )
+
+        workcenters = tuple(
+            WorkcenterState(
+                workcenter=workcenter,
+                active_order_ids=tuple(
+                    sorted(job.order_id for job in jobs if job.workcenter == workcenter)
+                ),
+                remaining_processing_hours=sum(
+                    job.processing_hours for job in jobs if job.workcenter == workcenter
+                ),
+            )
+            for workcenter in sorted({job.workcenter for job in jobs})
+        )
 
         return ProductionState(
             planning_date=planning_date,
             active_jobs=tuple(jobs),
-            workcenters=tuple(sorted({job.workcenter for job in jobs})),
+            workcenters=workcenters,
             daily_capacity_hours=self.daily_capacity_hours,
         )
 

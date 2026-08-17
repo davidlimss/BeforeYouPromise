@@ -11,7 +11,7 @@ scheduler converts hours into integer production-hour slots conservatively by ro
 | `due_date` | yes | date | parseable; not before `release_date` |
 | `workcenter` | yes | text | one fixed eligible workcenter in milestone 1 |
 | `status` | yes | enum | active, queued, released, pending, completed, cancelled |
-| `processing_time` | no | hours | greater than zero when present |
+| `processing_time` | conditional | remaining hours | required and positive for every current job |
 | `release_date` | no | date | defaults to the planning date for scheduling |
 | `setup_family` | no | text | retained; setup transitions are not modeled yet |
 | `priority` | no | integer | positive; defaults to 1 |
@@ -23,5 +23,7 @@ An optional JSON mapping may be supplied when a company uses other names.
 ## Status semantics
 
 - `active`, `queued`, `released`, and `pending` are scheduled as remaining commitments.
-- `completed` rows are excluded from current capacity and may train the baseline.
-- `cancelled` rows are excluded from both current capacity and baseline training.
+- `completed` and `cancelled` rows are excluded from current capacity.
+
+Phase 1 never predicts missing processing time. A current job without remaining processing
+hours is rejected with `MISSING_ACTIVE_PROCESSING_TIME`.

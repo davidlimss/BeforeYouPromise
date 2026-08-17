@@ -7,8 +7,8 @@ import logging
 
 from fastapi import APIRouter, File, Form, HTTPException, Request, UploadFile, status
 
-from ai.audit import audit_operational_data
 from ai.preprocessing.ingestion import DataValidationError, read_operational_file
+from ai.preprocessing.schema import CANONICAL_COLUMNS
 from backend.app.schemas.ingestion import IngestionResponse
 from backend.app.schemas.orders import AnalyzeOrderRequest, AnalyzeOrderResponse
 from backend.app.services.analysis import AnalyzeOrderService
@@ -33,7 +33,7 @@ async def upload_production_data(
     file: UploadFile = File(...),
     column_mapping: str | None = Form(default=None),
 ) -> IngestionResponse:
-    """Validate and activate one CSV/XLS/XLSX production-state file."""
+    """Validate and activate one CSV/XLSX production-state file."""
 
     filename = file.filename or "upload"
     content = await file.read(request.app.state.settings.maximum_upload_bytes + 1)
@@ -48,18 +48,10 @@ async def upload_production_data(
         )
     mapping = _parse_mapping(column_mapping)
     ingestion = read_operational_file(filename, content, mapping)
-    audit = audit_operational_data(
-        ingestion.frame,
-        source=filename,
-        data_classification="USER_PROVIDED_OPERATIONAL_DATA",
-        transformations=ingestion.transformations,
-        ignored_columns=ingestion.ignored_columns,
-    )
     store: LocalDatasetStore = request.app.state.dataset_store
     dataset_id = store.save(
         ingestion,
         filename=filename,
-        audit=audit.as_dict(),
     )
     logger.info(
         "Production data accepted",
@@ -71,7 +63,7 @@ async def upload_production_data(
         row_count=len(ingestion.frame),
         mapped_columns=ingestion.mapping,
         ignored_columns=ingestion.ignored_columns,
-        audit=audit.as_dict(),
+        canonical_columns=list(CANONICAL_COLUMNS),
     )
 
 

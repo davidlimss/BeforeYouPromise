@@ -35,7 +35,6 @@ class LocalDatasetStore:
         ingestion: IngestionResult,
         *,
         filename: str,
-        audit: dict,
     ) -> str:
         canonical_text = ingestion.frame.to_csv(index=False, date_format="%Y-%m-%d")
         dataset_id = sha256(canonical_text.encode("utf-8")).hexdigest()[:16]
@@ -51,7 +50,6 @@ class LocalDatasetStore:
                     "row_count": len(ingestion.frame),
                     "mapping": ingestion.mapping,
                     "ignored_columns": ingestion.ignored_columns,
-                    "audit": audit,
                 },
                 indent=2,
                 default=str,

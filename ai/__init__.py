@@ -1,1 +1,1 @@
-"""Data and machine-learning components."""
+"""Production-data preparation components; ML is intentionally deferred."""
