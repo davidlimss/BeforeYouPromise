@@ -1,0 +1,34 @@
+{
+  "target": "processing_time",
+  "selected_features": [
+    "quantity",
+    "product_family",
+    "workcenter"
+  ],
+  "excluded_columns": {
+    "order_id": "Identifier with no stable predictive meaning and high memorization risk.",
+    "processing_time": "Prediction target; including it would be direct target leakage.",
+    "release_date": "Temporal split key; excluded to prevent time-position leakage.",
+    "due_date": "Commercial commitment that may encode planning decisions rather than intrinsic duration.",
+    "status": "Training eligibility field and constant for completed-job training rows.",
+    "setup_family": "Exact duplicate of product_family in the available demo history.",
+    "priority": "Constant in the available demo history and not informative."
+  },
+  "future_outcome_candidates": [],
+  "constant_columns": [
+    "priority",
+    "status"
+  ],
+  "duplicate_feature_pairs": [
+    [
+      "product_family",
+      "setup_family"
+    ]
+  ],
+  "passed": true,
+  "notes": [
+    "Only fields available before production starts are selected.",
+    "Dates are retained for chronological splitting but excluded from model features.",
+    "The demo sample is too small to rule out proxy leakage or estimate generalization reliably."
+  ]
+}

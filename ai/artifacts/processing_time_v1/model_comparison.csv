@@ -1,0 +1,7 @@
+model,mae,rmse,training_time_ms,holdout_inference_time_ms,train_rows,holdout_rows
+linear_regression,0.657895,0.694881,5.23,2.886,6,2
+ridge,1.03154,1.032207,5.274,2.594,6,2
+hist_gradient_boosting,1.25005,1.274816,4532.113,10.391,6,2
+random_forest,1.38,1.384377,198.981,12.05,6,2
+global_mean,2.0,2.828427,7.965,2.617,6,2
+global_median,2.0,2.828427,4.983,2.483,6,2
