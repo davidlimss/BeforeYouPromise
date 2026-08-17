@@ -1,4 +1,4 @@
-# BeforeYouPromise — Phases 1–4
+# BeforeYouPromise — Phases 1–5
 
 > Know what you can safely promise.
 
@@ -139,6 +139,18 @@ their uploaded fixed resource. A `LOW`-confidence ML result can be optimized and
 is not returned as safe to promise. The current `SIMULATED_DEMO` model is also never allowed to
 authorize a promise; mathematical capacity feasibility remains visible in `requested_scenario`.
 
+## Phase 5 alternative promise scenarios
+
+When the requested scenario is capacity-infeasible, Phase 5 evaluates a bounded later deadline,
+overtime, partial delivery, and explicitly evidence-backed resource reassignment. Feasible
+candidates are ranked by protected commitments, on-time quantity, tardiness, overtime, configured
+extra cost, and a deterministic tie-break. The policy and limitations are documented in
+[`docs/PHASE5_ALTERNATIVE_SCENARIOS.md`](docs/PHASE5_ALTERNATIVE_SCENARIOS.md).
+
+The response distinguishes `SAFE_TO_PROMISE`, `PROMISE_WITH_CHANGES`,
+`DONT_PROMISE_THIS_DATE`, and `LOW_CONFIDENCE`. It includes the original requested result, selected
+recommendation, ranked evaluations, skipped-scenario reasons, and the exact business ranking rules.
+
 ## Setup and run
 
 Python 3.12 or newer is required.
@@ -195,9 +207,10 @@ is used.
 
 - No real manufacturing dataset or frontend is present.
 - The latest-upload pointer is process-global and not tenant-safe.
-- Capacity is uniform per weekday; shifts, holidays, downtime, and overtime are absent.
+- Capacity is uniform per weekday; resource-specific shifts, holidays, and downtime are absent.
 - Active jobs are re-sequenced because no frozen execution plan or progress percentage exists.
-- Setup transitions and alternate-machine eligibility are not modeled.
+- Setup times are a single caller-supplied transition duration, and alternate-machine eligibility
+  is supplied per request rather than read from a capability master.
 - The explanation layer provides capacity arithmetic when that conflict is directly proven;
   other CP-SAT infeasibility uses the solver constraint-family diagnostic.
 - Model comparison uses eight simulated historical jobs and a two-row holdout; metrics cannot
@@ -206,9 +219,11 @@ is used.
   claimed formal coverage after model selection.
 - Overtime extends every weekday shift and non-preemptive jobs continue through an enabled
   overtime window; shift breaks, partial processing, holidays, and frozen operations remain absent.
+- Alternative searches are bounded and test one change lever at a time; partial-delivery lot and
+  packaging constraints are not present in the current schema.
 
-## Phase 4 stop boundary
+## Phase 5 stop boundary
 
-Requested-scenario production feasibility ends here. There is no frontend integration, scenario
-generation, alternative-date search, ranking, or automated recommendation. The persisted demo
+Ranked promise-scenario generation ends here. There is no frontend integration, combined-lever
+search, commercial approval workflow, or automatic customer communication. The persisted demo
 model and calibration require manual review and are not production-approved.

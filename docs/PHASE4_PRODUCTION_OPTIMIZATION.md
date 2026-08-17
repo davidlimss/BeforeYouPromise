@@ -94,3 +94,7 @@ on-time schedule is impossible. `UNKNOWN` without an incumbent is never safe.
 
 Phase 4 evaluates exactly the requested scenario. It does not generate later dates, alternative
 quantities, resource recommendations, ranked scenarios, or any other alternatives.
+
+Phase 5 adds those bounded alternatives in
+[`PHASE5_ALTERNATIVE_SCENARIOS.md`](PHASE5_ALTERNATIVE_SCENARIOS.md) without changing the Phase 4
+constraint hierarchy.

@@ -13,11 +13,16 @@ from backend.app.config.settings import Settings
 from backend.app.schemas.orders import (
     AnalyzeOrderRequest,
     AnalyzeOrderResponse,
+    AlternativeScenario,
     DecisionStatus,
     DecisionSummary,
     DurationPrediction,
     RequestedScenario,
     TechnicalResult,
+)
+from backend.app.services.scenarios import (
+    RANKING_POLICY,
+    AlternativeScenarioGenerator,
 )
 from optimizer.capacity import (
     ProductionJob,
@@ -46,7 +51,17 @@ class AnalyzeOrderService:
         planning_date = request.planning_date or datetime.now(
             ZoneInfo(self.settings.timezone_name)
         ).date()
-        resources = request.resource_options()
+        supported_workcenters = frozenset(
+            frame["workcenter"].dropna().astype(str).unique()
+        )
+        resources = (
+            request.workcenter,
+            *(
+                workcenter
+                for workcenter in request.eligible_workcenters
+                if workcenter in supported_workcenters
+            ),
+        )
         try:
             duration_by_resource, predictions, duration_source = self._durations(
                 request, resources
@@ -66,6 +81,7 @@ class AnalyzeOrderService:
                 ),
                 affected_orders=[],
                 existing_commitments_safe=False,
+                decision_status=DecisionStatus.LOW_CONFIDENCE,
             )
 
         try:
@@ -121,8 +137,10 @@ class AnalyzeOrderService:
             priority=request.priority,
             is_incoming=True,
             setup_family=request.setup_family or request.product_family,
-            eligible_workcenters=resources,
-            processing_hours_by_workcenter=tuple(duration_by_resource.items()),
+            eligible_workcenters=(request.workcenter,),
+            processing_hours_by_workcenter=(
+                (request.workcenter, duration_by_resource[request.workcenter]),
+            ),
         )
         result = self.optimizer.solve(
             (*state.active_jobs, incoming),
@@ -197,7 +215,7 @@ class AnalyzeOrderService:
                 reason=reason,
                 affected_orders=list(result.affected_job_ids),
                 existing_commitments_safe=True,
-                force_not_safe=True,
+                decision_status=DecisionStatus.LOW_CONFIDENCE,
             )
 
         affected_orders, reason = self._infeasibility_explanation(
@@ -211,6 +229,50 @@ class AnalyzeOrderService:
             if scheduled_incoming
             else duration_by_resource[request.workcenter],
         )
+        requested_affected_orders = affected_orders
+        requested_reason = reason
+        generation = AlternativeScenarioGenerator(
+            optimizer=self.optimizer,
+            settings=self.settings,
+            duration_resolver=lambda quantity, workcenters, supplied: self._durations_for(
+                request=request,
+                quantity=quantity,
+                resources=workcenters,
+                supplied_processing_time=supplied,
+            ),
+        ).generate(
+            active_jobs=state.active_jobs,
+            request=request,
+            planning_date=planning_date,
+            baseline=baseline,
+            duration_by_resource=duration_by_resource,
+            predictions=predictions,
+            supported_workcenters=supported_workcenters,
+        )
+        recommended = generation.recommended
+        if recommended is not None:
+            decision_status = (
+                DecisionStatus.PROMISE_WITH_CHANGES
+                if recommended.automatic_commitment_allowed
+                else DecisionStatus.LOW_CONFIDENCE
+            )
+            reason = (
+                f"Recommended scenario #{recommended.rank}: {recommended.reason} "
+                "The ranking first protects existing commitments, then compares customer "
+                "service, tardiness, overtime, and configured extra cost."
+            )
+            if not recommended.automatic_commitment_allowed:
+                reason += (
+                    " Its duration evidence is not authorized for an automatic commitment, "
+                    "so manual review is required."
+                )
+            affected_orders = recommended.affected_jobs
+        else:
+            decision_status = DecisionStatus.DONT_PROMISE_THIS_DATE
+            reason = (
+                f"{requested_reason} No protected alternative was feasible among the "
+                f"{len(generation.evaluated)} scenarios evaluated within the configured bounds."
+            )
         return self._response(
             request=request,
             planning_date=planning_date,
@@ -221,7 +283,14 @@ class AnalyzeOrderService:
             predictions=predictions,
             reason=reason,
             affected_orders=affected_orders,
+            requested_affected_orders=requested_affected_orders,
+            requested_reason=requested_reason,
             existing_commitments_safe=result.schedule_found,
+            decision_status=decision_status,
+            recommended_scenario=recommended,
+            evaluated_scenarios=generation.evaluated,
+            skipped_scenarios=generation.skipped,
+            scenario_generation_runtime_ms=generation.runtime_ms,
         )
 
     def _durations(
@@ -229,8 +298,23 @@ class AnalyzeOrderService:
         request: AnalyzeOrderRequest,
         resources: tuple[str, ...],
     ) -> tuple[dict[str, int], list[DurationPrediction], str]:
-        if request.processing_time is not None:
-            duration = ceil(request.processing_time)
+        return self._durations_for(
+            request=request,
+            quantity=request.quantity,
+            resources=resources,
+            supplied_processing_time=request.processing_time,
+        )
+
+    def _durations_for(
+        self,
+        *,
+        request: AnalyzeOrderRequest,
+        quantity: float,
+        resources: tuple[str, ...],
+        supplied_processing_time: float | None,
+    ) -> tuple[dict[str, int], list[DurationPrediction], str]:
+        if supplied_processing_time is not None:
+            duration = ceil(supplied_processing_time)
             return (
                 {resource: duration for resource in resources},
                 [],
@@ -245,7 +329,7 @@ class AnalyzeOrderService:
         predictions: list[DurationPrediction] = []
         for resource in resources:
             prediction = predictor.predict(
-                quantity=request.quantity,
+                quantity=quantity,
                 product_family=request.product_family,
                 workcenter=resource,
             )
@@ -286,13 +370,27 @@ class AnalyzeOrderService:
         reason: str,
         affected_orders: list[str],
         existing_commitments_safe: bool,
-        force_not_safe: bool = False,
+        requested_affected_orders: list[str] | None = None,
+        requested_reason: str | None = None,
+        decision_status: DecisionStatus | None = None,
+        recommended_scenario: AlternativeScenario | None = None,
+        evaluated_scenarios: list[AlternativeScenario] | None = None,
+        skipped_scenarios: list[str] | None = None,
+        scenario_generation_runtime_ms: int = 0,
     ) -> AnalyzeOrderResponse:
         scheduled_incoming = next(
             (job for job in result.schedule if job.is_incoming), None
         )
         technically_feasible = result.feasible
-        safe = technically_feasible and not force_not_safe
+        resolved_status = decision_status or (
+            DecisionStatus.SAFE_TO_PROMISE
+            if technically_feasible
+            else DecisionStatus.DONT_PROMISE_THIS_DATE
+        )
+        safe = resolved_status in {
+            DecisionStatus.SAFE_TO_PROMISE,
+            DecisionStatus.PROMISE_WITH_CHANGES,
+        }
         assigned = (
             scheduled_incoming.assigned_workcenter
             if scheduled_incoming is not None
@@ -309,18 +407,20 @@ class AnalyzeOrderService:
             else None
         )
         return AnalyzeOrderResponse(
-            status=(
-                DecisionStatus.SAFE_TO_PROMISE
-                if safe
-                else DecisionStatus.DONT_PROMISE_THIS_DATE
-            ),
+            status=resolved_status,
             feasibility="SAFE" if safe else "NOT_SAFE",
             summary=DecisionSummary(
-                headline="Safe to Promise" if safe else "Don't Promise This Date",
+                headline={
+                    DecisionStatus.SAFE_TO_PROMISE: "Safe to Promise",
+                    DecisionStatus.PROMISE_WITH_CHANGES: "Promise with Changes",
+                    DecisionStatus.DONT_PROMISE_THIS_DATE: "Don't Promise This Date",
+                    DecisionStatus.LOW_CONFIDENCE: "Low Confidence — Manual Review Required",
+                }[resolved_status],
                 reason=reason,
             ),
             requested_scenario=RequestedScenario(
                 feasible=technically_feasible,
+                reason=requested_reason or reason,
                 workcenter=request.workcenter,
                 eligible_workcenters=list(request.resource_options()),
                 assigned_workcenter=assigned,
@@ -332,17 +432,31 @@ class AnalyzeOrderService:
                 ),
                 completion_time=completion_time,
                 existing_commitments_safe=existing_commitments_safe,
-                affected_jobs=affected_orders,
+                affected_jobs=(
+                    requested_affected_orders
+                    if requested_affected_orders is not None
+                    else affected_orders
+                ),
                 tardiness_hours=result.tardiness_hours,
                 overtime_hours=result.overtime_hours,
                 setup_time_hours=request.setup_time_hours,
             ),
+            recommended_scenario=recommended_scenario,
+            evaluated_scenarios=evaluated_scenarios or [],
+            skipped_scenarios=skipped_scenarios or [],
+            ranking_policy=RANKING_POLICY if evaluated_scenarios else [],
             affected_orders=affected_orders,
             technical=TechnicalResult(
                 solver_status=result.solver_status,
                 solver_runtime_ms=result.runtime_ms,
                 baseline_solver_runtime_ms=baseline_runtime_ms,
-                total_runtime_ms=baseline_runtime_ms + result.runtime_ms,
+                total_runtime_ms=(
+                    baseline_runtime_ms
+                    + result.runtime_ms
+                    + scenario_generation_runtime_ms
+                ),
+                scenario_generation_runtime_ms=scenario_generation_runtime_ms,
+                evaluated_scenarios=len(evaluated_scenarios or []),
                 objective_value=result.objective_value,
                 best_objective_bound=result.best_objective_bound,
                 daily_capacity_hours=self.settings.daily_capacity_hours,

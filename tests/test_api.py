@@ -71,15 +71,20 @@ def test_unsafe_requested_date_identifies_constraining_order(
 
     assert response.status_code == 200, response.text
     body = response.json()
-    assert body["status"] == "DONT_PROMISE_THIS_DATE"
-    assert body["feasibility"] == "NOT_SAFE"
+    assert body["status"] == "PROMISE_WITH_CHANGES"
+    assert body["feasibility"] == "SAFE"
     assert body["requested_scenario"]["feasible"] is False
     assert body["requested_scenario"]["completion_time"] == "2026-08-19T12:00:00"
     assert body["requested_scenario"]["tardiness_hours"] == 4
     assert body["requested_scenario"]["overtime_hours"] == 0
-    assert body["affected_orders"] == ["ORD-1001"]
-    assert "20 production hours" in body["summary"]["reason"]
-    assert "16 hours" in body["summary"]["reason"]
+    assert body["requested_scenario"]["affected_jobs"] == ["ORD-1001"]
+    assert "20 production hours" in body["requested_scenario"]["reason"]
+    assert "16 hours" in body["requested_scenario"]["reason"]
+    assert body["recommended_scenario"]["scenario_type"] == "OVERTIME"
+    assert body["recommended_scenario"]["rank"] == 1
+    assert body["recommended_scenario"]["feasible"] is True
+    assert body["evaluated_scenarios"]
+    assert body["ranking_policy"]
 
 
 def test_incoming_order_requires_a_primary_workcenter(
@@ -123,7 +128,7 @@ def test_ml_upper_bound_drives_production_feasibility(
     assert response.status_code == 200, response.text
     body = response.json()
     scenario = body["requested_scenario"]
-    assert body["status"] == "DONT_PROMISE_THIS_DATE"
+    assert body["status"] == "LOW_CONFIDENCE"
     assert body["feasibility"] == "NOT_SAFE"
     assert scenario["feasible"] is True
     assert scenario["processing_time_source"] == "ML_INTERVAL_UPPER_BOUND"
@@ -167,7 +172,7 @@ def test_low_confidence_ml_duration_blocks_automatic_promise(
     assert scenario["existing_commitments_safe"] is True
     assert scenario["duration_predictions"][0]["confidence_label"] == "LOW"
     assert scenario["duration_predictions"][0]["low_confidence_fallback_required"] is True
-    assert body["status"] == "DONT_PROMISE_THIS_DATE"
+    assert body["status"] == "LOW_CONFIDENCE"
     assert body["feasibility"] == "NOT_SAFE"
     assert "manual review" in body["summary"]["reason"]
 
@@ -203,7 +208,16 @@ def test_optional_overtime_is_reported_and_protects_existing_due_dates(
 def test_eligible_workcenter_is_selected_without_breaking_existing_commitments(
     client: TestClient, demo_csv: bytes
 ) -> None:
-    dataset_id = _upload(client, demo_csv)
+    resource_csv = b"""order_id,product_family,quantity,due_date,workcenter,status,processing_time,release_date,setup_family,priority
+EXISTING-M1,A,100,2026-08-17,M1,active,8,2026-08-17,A,1
+KNOWN-M2,A,1,2026-08-16,M2,completed,1,2026-08-16,A,1
+"""
+    upload = client.post(
+        "/api/v1/production-data",
+        files={"file": ("resource_jobs.csv", resource_csv, "text/csv")},
+    )
+    assert upload.status_code == 201, upload.text
+    dataset_id = upload.json()["dataset_id"]
 
     response = client.post(
         "/api/v1/analyze-order",
@@ -220,12 +234,13 @@ def test_eligible_workcenter_is_selected_without_breaking_existing_commitments(
     )
 
     assert response.status_code == 200, response.text
-    scenario = response.json()["requested_scenario"]
-    assert scenario["feasible"] is True
+    body = response.json()
+    assert body["requested_scenario"]["feasible"] is False
+    assert body["status"] == "PROMISE_WITH_CHANGES"
+    scenario = body["recommended_scenario"]
+    assert scenario["scenario_type"] == "RESOURCE_REASSIGNMENT"
     assert scenario["assigned_workcenter"] == "M2"
-    assert scenario["eligible_workcenters"] == ["M1", "M2"]
     assert scenario["existing_commitments_safe"] is True
-    assert "ORD-2001" in scenario["affected_jobs"]
 
 
 def test_api_validation_does_not_expose_traceback(client: TestClient) -> None:
