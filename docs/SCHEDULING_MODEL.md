@@ -1,5 +1,8 @@
 # Milestone 1 scheduling formulation
 
+This document preserves the original fixed-workcenter Phase 1 formulation. The active Phase 4
+formulation is documented in [`PHASE4_PRODUCTION_OPTIMIZATION.md`](PHASE4_PRODUCTION_OPTIMIZATION.md).
+
 ## Scope and units
 
 - Decision horizon: planning date through the latest due date.
@@ -45,5 +48,7 @@ keeps existing commitments ahead of the incoming job while all due dates remain 
 - `INFEASIBLE` or precheck infeasible: hard release/capacity/due constraints conflict.
 - `UNKNOWN`: no feasible incumbent was found within the timeout; never treated as safe.
 
-This model does not yet include setup transitions, machine alternatives, overtime,
-partial delivery, frozen operations, uncertainty bounds, or any ML-derived duration.
+The original model does not include setup transitions, machine alternatives, overtime,
+partial delivery, frozen operations, uncertainty bounds, or any ML-derived duration. Those Phase 4
+additions are isolated in `optimizer/production_optimizer.py`; the original scheduler remains for
+regression compatibility.

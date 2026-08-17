@@ -23,3 +23,8 @@ def test_production_state_contains_only_current_jobs_and_workcenter_loads() -> N
     assert state.workcenters[0].remaining_processing_hours == 20
     assert state.workcenters[1].workcenter == "M2"
     assert state.workcenters[1].remaining_processing_hours == 10
+    assert {job.order_id: job.setup_family for job in state.active_jobs} == {
+        "ORD-1001": "A",
+        "ORD-1002": "A",
+        "ORD-2001": "B",
+    }

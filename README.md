@@ -1,4 +1,4 @@
-# BeforeYouPromise — Phases 1–3
+# BeforeYouPromise — Phases 1–4
 
 > Know what you can safely promise.
 
@@ -20,8 +20,8 @@ must be supplied as operational inputs.
 There is no frontend implementation or design artifact in this repository. No frontend was
 created, replaced, or redesigned. The current implementation is a FastAPI backend, canonical
 data ingestion, immutable production-state representation, OR-Tools CP-SAT feasibility solver,
-an offline processing-time model comparison, and uncertainty-aware offline inference. The complete
-inspection is in
+an offline processing-time model comparison, uncertainty-aware inference, and protected CP-SAT
+production feasibility. The complete inspection is in
 [`docs/REPOSITORY_INSPECTION.md`](docs/REPOSITORY_INSPECTION.md).
 
 ## Phase 1 architecture
@@ -110,6 +110,35 @@ strong numeric outliers, insufficient comparable history, or an excessively wide
 `LOW` confidence. The fallback requires manual review and exposes the upper interval bound as a
 conservative processing-time value.
 
+## Phase 4 production feasibility
+
+Phase 4 connects the uncertainty-aware upper duration bound to the production-state engine. The
+new optimizer supports current commitments, flexible incoming-resource eligibility, exact setup
+transitions when setup data and a duration are supplied, optional overtime, completion timestamps,
+affected-job comparison, and quantified tardiness. The formulation is documented in
+[`docs/PHASE4_PRODUCTION_OPTIMIZATION.md`](docs/PHASE4_PRODUCTION_OPTIMIZATION.md).
+
+Omit `processing_time` to use the ML interval upper bound:
+
+```bash
+curl -X POST http://127.0.0.1:8000/api/v1/analyze-order \
+  -H "Content-Type: application/json" \
+  -d '{
+    "product_family": "A",
+    "quantity": 480,
+    "requested_due_date": "2026-08-25",
+    "workcenter": "M1",
+    "planning_date": "2026-08-17",
+    "setup_time_hours": 0,
+    "overtime_hours_per_day": 0
+  }'
+```
+
+`eligible_workcenters` may list alternatives to the primary `workcenter`. Existing jobs retain
+their uploaded fixed resource. A `LOW`-confidence ML result can be optimized and inspected, but it
+is not returned as safe to promise. The current `SIMULATED_DEMO` model is also never allowed to
+authorize a promise; mathematical capacity feasibility remains visible in `requested_scenario`.
+
 ## Setup and run
 
 Python 3.12 or newer is required.
@@ -175,9 +204,11 @@ is used.
   establish production generalization.
 - Uncertainty calibration uses the same eight simulated jobs; its nominal 80% interval has no
   claimed formal coverage after model selection.
+- Overtime extends every weekday shift and non-preemptive jobs continue through an enabled
+  overtime window; shift breaks, partial processing, holidays, and frozen operations remain absent.
 
-## Phase 3 stop boundary
+## Phase 4 stop boundary
 
-Offline uncertainty-aware inference ends here. There is no API/UI model integration, scheduler
-integration, scenario generation, ranking, or automated recommendation. The persisted demo model
-and calibration require manual review and are not production-approved.
+Requested-scenario production feasibility ends here. There is no frontend integration, scenario
+generation, alternative-date search, ranking, or automated recommendation. The persisted demo
+model and calibration require manual review and are not production-approved.

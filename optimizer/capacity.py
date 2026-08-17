@@ -22,6 +22,20 @@ class ProductionJob:
     release_date: date
     priority: int = 1
     is_incoming: bool = False
+    setup_family: str | None = None
+    eligible_workcenters: tuple[str, ...] = ()
+    processing_hours_by_workcenter: tuple[tuple[str, int], ...] = ()
+
+    def resource_options(self) -> tuple[str, ...]:
+        """Return deterministic eligible resources, retaining fixed-workcenter compatibility."""
+
+        return self.eligible_workcenters or (self.workcenter,)
+
+    def processing_hours_for(self, workcenter: str) -> int:
+        """Return resource-specific duration when supplied, otherwise the fixed duration."""
+
+        by_workcenter = dict(self.processing_hours_by_workcenter)
+        return by_workcenter.get(workcenter, self.processing_hours)
 
 
 @dataclass(frozen=True)
@@ -78,6 +92,7 @@ class ProductionStateBuilder:
                     processing_hours=ceil(float(raw_duration)),
                     release_date=max(release, planning_date),
                     priority=max(1, int(row.get("priority") or 1)),
+                    setup_family=_optional_text(row.get("setup_family")),
                 )
             )
 
@@ -160,3 +175,10 @@ def _as_date(value: object) -> date:
     if isinstance(value, date):
         return value
     return pd.Timestamp(value).date()
+
+
+def _optional_text(value: object) -> str | None:
+    if value is None or pd.isna(value):
+        return None
+    text = str(value).strip()
+    return text or None
