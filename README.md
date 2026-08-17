@@ -1,4 +1,4 @@
-# BeforeYouPromise — Phase 1
+# BeforeYouPromise — Phases 1–2
 
 > Know what you can safely promise.
 
@@ -19,8 +19,8 @@ must be supplied as operational inputs.
 
 There is no frontend implementation or design artifact in this repository. No frontend was
 created, replaced, or redesigned. The current implementation is a FastAPI backend, canonical
-data ingestion, immutable production-state representation, and OR-Tools CP-SAT feasibility
-solver. The complete inspection is in
+data ingestion, immutable production-state representation, OR-Tools CP-SAT feasibility solver,
+and an offline processing-time model comparison. The complete inspection is in
 [`docs/REPOSITORY_INSPECTION.md`](docs/REPOSITORY_INSPECTION.md).
 
 ## Phase 1 architecture
@@ -73,6 +73,27 @@ The model is documented in [`docs/SCHEDULING_MODEL.md`](docs/SCHEDULING_MODEL.md
 - Release dates, workcenter non-overlap, and due dates are hard constraints.
 - Existing jobs are solved before the incoming order is added.
 - `UNKNOWN` or timeout without a feasible schedule is never labelled safe.
+
+## Phase 2 offline model comparison
+
+Phase 2 uses a separate eight-row simulated historical file. It performs leakage analysis,
+chronological splitting, consistent preprocessing, and comparison of mean, median, linear,
+Ridge, random forest, and histogram gradient boosting regressors. Methodology and limitations
+are documented in [`docs/PHASE2_MODELING.md`](docs/PHASE2_MODELING.md).
+
+Train and persist artifacts:
+
+```powershell
+.\.venv\Scripts\python.exe -m ai.training.run
+```
+
+Run the offline inference example:
+
+```powershell
+.\.venv\Scripts\python.exe -m ai.inference.run --quantity 480 --product-family A --workcenter M1
+```
+
+The model is not connected to FastAPI or any UI.
 
 ## Setup and run
 
@@ -135,9 +156,11 @@ is used.
 - Setup transitions and alternate-machine eligibility are not modeled.
 - The explanation layer provides capacity arithmetic when that conflict is directly proven;
   other CP-SAT infeasibility uses the solver constraint-family diagnostic.
+- Model comparison uses eight simulated historical jobs and a two-row holdout; metrics cannot
+  establish production generalization.
 
-## Stop boundary
+## Phase 2 stop boundary
 
-Phase 1 ends here. There is no baseline estimator, model training, uncertainty estimation,
-scenario generation, ranking, or recommendation model in this repository. Those remain future
-phases and must not begin until this deterministic slice is accepted.
+Offline baseline/model comparison ends here. There is no API/UI model integration, uncertainty
+estimation, out-of-distribution decision guardrail, scenario generation, ranking, or automated
+recommendation. The persisted demo model requires manual review and is not production-approved.
