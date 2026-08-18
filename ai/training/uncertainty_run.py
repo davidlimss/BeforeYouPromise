@@ -6,7 +6,7 @@ import argparse
 import json
 from pathlib import Path
 
-from ai.training.uncertainty import calibrate_uncertainty
+from ai.training.uncertainty import UncertaintyConfig, calibrate_uncertainty
 
 
 def main() -> None:
@@ -21,8 +21,24 @@ def main() -> None:
         type=Path,
         default=Path("ai/artifacts/processing_time_v1"),
     )
+    parser.add_argument(
+        "--authorize-automatic-commitment",
+        action="store_true",
+        help="Explicitly mark the calibration artifact as approved for automatic commitments.",
+    )
+    parser.add_argument(
+        "--authorization-reason",
+        default="The uncertainty artifact has not been explicitly approved for automatic commitments.",
+    )
     arguments = parser.parse_args()
-    summary = calibrate_uncertainty(arguments.data, arguments.artifacts)
+    summary = calibrate_uncertainty(
+        arguments.data,
+        arguments.artifacts,
+        config=UncertaintyConfig(
+            automatic_commitment_allowed=arguments.authorize_automatic_commitment,
+            authorization_reason=arguments.authorization_reason,
+        ),
+    )
     print(json.dumps(summary.as_dict(), indent=2))
 
 

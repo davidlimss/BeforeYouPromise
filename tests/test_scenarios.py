@@ -19,7 +19,6 @@ def _unsafe_request(dataset_id: str) -> dict[str, object]:
         "quantity": 500,
         "requested_due_date": "2026-08-18",
         "workcenter": "M1",
-        "processing_time": 12,
         "planning_date": "2026-08-17",
     }
 
@@ -31,6 +30,8 @@ def test_all_evidence_backed_scenario_types_are_ranked_deterministically(
     dataset_id = _upload(client, demo_csv)
     payload = {
         **_unsafe_request(dataset_id),
+        "product_family": "B",
+        "quantity": 400,
         "eligible_workcenters": ["M2"],
     }
 
@@ -68,6 +69,11 @@ def test_all_evidence_backed_scenario_types_are_ranked_deterministically(
     assert first["recommended_scenario"]["on_time_quantity_ratio"] == 1
     assert first["recommended_scenario"]["overtime_hours"] == 0
     assert first["status"] == "PROMISE_WITH_CHANGES"
+    assert {
+        scenario["scenario_id"]
+        for scenario in first["evaluated_scenarios"]
+        if scenario["scenario_type"] == "PARTIAL_DELIVERY"
+    } == {"partial-delivery-0.75", "partial-delivery-0.5", "partial-delivery-0.25"}
 
 
 def test_later_deadline_is_selected_when_other_levers_are_not_feasible(
@@ -119,6 +125,62 @@ def test_partial_delivery_outranks_a_later_full_delivery_by_customer_closeness(
     assert recommended["extra_cost"] == 25
 
 
+def test_overtime_is_preferred_when_it_preserves_the_full_requested_delivery(
+    client: TestClient,
+    demo_csv: bytes,
+) -> None:
+    dataset_id = _upload(client, demo_csv)
+    payload = {
+        **_unsafe_request(dataset_id),
+        "quantity": 400,
+        "scenario_policy": {
+            "max_deadline_extension_days": 3,
+            "max_overtime_hours_per_day": 2,
+            "partial_delivery_fractions": [0.75, 0.5],
+        },
+    }
+
+    body = client.post("/api/v1/analyze-order", json=payload).json()
+
+    assert body["requested_scenario"]["feasible"] is False
+    assert body["status"] == "PROMISE_WITH_CHANGES"
+    assert body["recommended_scenario"]["scenario_type"] == "OVERTIME"
+    assert body["recommended_scenario"]["on_time_quantity_ratio"] == 1
+    assert body["recommended_scenario"]["overtime_hours"] > 0
+
+
+def test_partial_splits_recompute_model_duration_for_each_quantity(
+    client: TestClient,
+    demo_csv: bytes,
+) -> None:
+    dataset_id = _upload(client, demo_csv)
+    body = client.post(
+        "/api/v1/analyze-order",
+        json={
+            **_unsafe_request(dataset_id),
+            "scenario_policy": {
+                "max_deadline_extension_days": 1,
+                "max_overtime_hours_per_day": 0,
+                "partial_delivery_fractions": [0.75, 0.5],
+            },
+        },
+    ).json()
+
+    partials = {
+        scenario["scenario_id"]: scenario
+        for scenario in body["evaluated_scenarios"]
+        if scenario["scenario_type"] == "PARTIAL_DELIVERY"
+    }
+    assert {
+        prediction["quantity"]
+        for scenario in partials.values()
+        for prediction in scenario["duration_predictions"]
+    } == {125, 250, 375}
+    assert len(body["decision_trace"]["predictions"]) > len(
+        body["requested_scenario"]["duration_predictions"]
+    )
+
+
 def test_no_feasible_alternative_returns_dont_promise(
     client: TestClient,
     demo_csv: bytes,
@@ -126,7 +188,7 @@ def test_no_feasible_alternative_returns_dont_promise(
     dataset_id = _upload(client, demo_csv)
     payload = {
         **_unsafe_request(dataset_id),
-        "processing_time": 100,
+        "quantity": 2000,
         "scenario_policy": {
             "max_deadline_extension_days": 1,
             "max_overtime_hours_per_day": 0,
@@ -145,14 +207,13 @@ def test_no_feasible_alternative_returns_dont_promise(
 
 
 def test_feasible_alternative_with_unapproved_ml_evidence_is_low_confidence(
-    client: TestClient,
+    restricted_client: TestClient,
     demo_csv: bytes,
 ) -> None:
-    dataset_id = _upload(client, demo_csv)
+    dataset_id = _upload(restricted_client, demo_csv)
     payload = _unsafe_request(dataset_id)
-    del payload["processing_time"]
 
-    body = client.post("/api/v1/analyze-order", json=payload).json()
+    body = restricted_client.post("/api/v1/analyze-order", json=payload).json()
 
     assert body["recommended_scenario"] is not None
     assert body["recommended_scenario"]["feasible"] is True
@@ -191,7 +252,6 @@ def test_resource_reassignment_requires_workcenter_in_uploaded_data(
         **_unsafe_request(dataset_id),
         "eligible_workcenters": ["M404"],
     }
-    del payload["processing_time"]
 
     body = client.post("/api/v1/analyze-order", json=payload).json()
 
@@ -225,7 +285,6 @@ KNOWN-M3,A,1,2026-08-16,M3,completed,1,2026-08-16,A,1
         "requested_due_date": "2026-08-17",
         "workcenter": "M1",
         "eligible_workcenters": ["M2", "M3"],
-        "processing_time": 8,
         "planning_date": "2026-08-17",
         "scenario_policy": {
             "max_deadline_extension_days": 1,

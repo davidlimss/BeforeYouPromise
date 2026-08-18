@@ -1,0 +1,65 @@
+{
+  "schema_version": "tremblet-advisory-manifest-v1",
+  "execution_mode": "AI_ADVISORY",
+  "target_name": "solver_found_plan_makespan",
+  "target_unit": "native_fjsp_time_unit",
+  "authorization_status": "OFFLINE_BENCHMARK_ONLY",
+  "safety_method": "one_sided_upper_95",
+  "environment_registry_sha256": "8cdde9bd1693cb505664b0ede0f1dff9fdfeb2cd44cc560af79c2fbd3ed43edb",
+  "environments": {
+    "setup_mt10_lot_1_5": {
+      "model_sha256": "674b26af24d021be03ef22f4773e84ca80622f242fe05973b55abd494a7ca2ff",
+      "preprocessing_sha256": "24e5beb0601cf9db55e8355f080643a46c84c5f29f40030387d08c63df29ca59",
+      "metadata_sha256": "47d4a7fe4811e6cf2d1ee1a984f0a253c6fc3608836321f2ed70ed920a984a88",
+      "safety_calibration_sha256": "f2b21dc6866c8cb29abce3016b7581eb0efa22891308c733f6b7e875bfc86750"
+    },
+    "setup_mt10_lot_10_40": {
+      "model_sha256": "2bd25731f2352956b4f5e88438a3fdf9857c13f92b1537512da1984800543ca3",
+      "preprocessing_sha256": "1a49fff21a28a2d91331ea79265cdadc7fa681b2433634871c3d8c371d1fbcd2",
+      "metadata_sha256": "884d36955bf871e2652c3039663fc3109768f91ea926f4efc7c8b0ce45b5f6c1",
+      "safety_calibration_sha256": "1c80a0a17071e5222ed8111ca72b7658d7003a39a755ef96bc638997b33f37d7"
+    },
+    "setup_mt10_lot_5_20": {
+      "model_sha256": "371837b29fb53423ae7152e77a703a7c0cd6630231d3d3afa3a2dff8dd440bc9",
+      "preprocessing_sha256": "c7cd43bb01ce9c1e91f816a68b8829e7f4a4bee86e8b7b9e9a0a3775c0336047",
+      "metadata_sha256": "5967c886bf23953e3eb037b472c5b6ebaea311078ea8e0d517ea1321ae5e386f",
+      "safety_calibration_sha256": "e607e147f8763aaa8cbe92e832b67b914c72a2fcb91d67770f68cce233da5d53"
+    },
+    "setup_mt20_lot_1_5": {
+      "model_sha256": "4b95ab5ddd72656848c28155e4d05d13d828f18022a1d54bc3c147867ca30c06",
+      "preprocessing_sha256": "d4d0d261267219ca8893db9ea4aa2cfd3ad9ba3e1da916276f44b6014c4b33ed",
+      "metadata_sha256": "ddfe5520a109ae59b26ae6567cce9e5c3da625905c71f2379e77bde334a22aee",
+      "safety_calibration_sha256": "142be5ebfea17500d1848bdcb1ae9798a279109abd4494be749ddf616de55011"
+    },
+    "setup_mt20_lot_10_40": {
+      "model_sha256": "685e784d705d537cd67520f05f90105b9fb236dc7f29f90f5eff0f5cf9f3f2d1",
+      "preprocessing_sha256": "fed3f8779060dbc76bdf8d32fa445d2b85a102de4fcb917030dc59dafbc6a448",
+      "metadata_sha256": "af2474065a2b152bf1c6315bd1c6330eebd2785fa810eefb2adea578d9297545",
+      "safety_calibration_sha256": "3834830c85d1ebe46a638e6ae74f51e86016fc7836757951cf9c40259687dab3"
+    },
+    "setup_mt20_lot_5_20": {
+      "model_sha256": "e9b8677834890bd0dc1405e63c0d9b628b7fd45b862c5d7929176b4c627f90d7",
+      "preprocessing_sha256": "b8bf3838e18c0b1cc14873f9297fb0c8db6e6b5850ee4a1dc6455082fbe4a3f1",
+      "metadata_sha256": "e7b22c487c264028b08342ee07587afe63e22355f2a05f5445169d88441c63f9",
+      "safety_calibration_sha256": "a79512337a164802fd7bf902f209e16eee7fa23d8f5b4c9eea0e2a20426ac8fc"
+    },
+    "setup_mt6_lot_1_5": {
+      "model_sha256": "3992a8b3eca38ce425c60d954bbde3f6b0ff13caf5fd454f59de9c257e9ec8e2",
+      "preprocessing_sha256": "652a758caf1ce987a9771b0ffdbe17d57ec87f31db9d28ba0fec7dea1c4c9515",
+      "metadata_sha256": "4a4da47698171d8e59f35504242c36a392ef1c7d90b5bdfd4fff38d1df922957",
+      "safety_calibration_sha256": "2bfdec6ae5ea03c1105a3f7ee2efa65eb1fe11787de48cd27d914afd1e287219"
+    },
+    "setup_mt6_lot_10_40": {
+      "model_sha256": "5967ebe96d7e0bbabbadb820910439e99d8ead204976937fb4487e406b58c836",
+      "preprocessing_sha256": "b71c414edf3392bf6df07424495642d1fc23712864119b61ea3e26860040eb4d",
+      "metadata_sha256": "740039178deb39f276e7364252a00d0ec38faf2d17bfddcdc69ee15c4cb4825e",
+      "safety_calibration_sha256": "2ee1bd4ae45f49e9b9e6b09c79fde85d15e283fb89ef81ea8180c65a00ca6ca1"
+    },
+    "setup_mt6_lot_5_20": {
+      "model_sha256": "2e5440dab17a9d93ae4f1b1c66911356b5c637d9224dd1cdf58e0c84b51d1152",
+      "preprocessing_sha256": "aeefb6140c43c24c41bca7bad79d7fd7c7e94afe1768cef8e10550991aedf3dd",
+      "metadata_sha256": "0f18bbd4abd23e4e8e2f0da569384970d0f5ff13d62c16800d65beb56d3baa81",
+      "safety_calibration_sha256": "7cc1c86cb037722e92c5148025b9dddaa0db68da31898bc32003c68243a8172d"
+    }
+  }
+}

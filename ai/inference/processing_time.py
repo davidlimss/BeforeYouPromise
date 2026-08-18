@@ -43,6 +43,9 @@ class ProcessingTimePrediction:
     guardrails: GuardrailAssessment
     unit: str
     selected_model: str
+    model_version: str
+    artifact_commitment_allowed: bool
+    authorization_reason: str
     warnings: list[str]
 
     def as_dict(self) -> dict[str, Any]:
@@ -69,6 +72,33 @@ class ProcessingTimePredictor:
             raise ValueError("Uncertainty and model artifacts refer to different datasets.")
         if self.calibration["selected_model"] != self.metadata["selected_model"]:
             raise ValueError("Uncertainty and model artifacts refer to different estimators.")
+        model_policy = self.metadata.get("decision_policy", {})
+        calibration_policy = self.calibration.get("decision_policy", {})
+        model_allowed = bool(model_policy.get("automatic_commitment_allowed", False))
+        calibration_allowed = bool(
+            calibration_policy.get("automatic_commitment_allowed", False)
+        )
+        self.artifact_commitment_allowed = model_allowed and calibration_allowed
+        restrictions = [
+            str(policy.get("authorization_reason", "")).strip()
+            for policy, allowed in (
+                (model_policy, model_allowed),
+                (calibration_policy, calibration_allowed),
+            )
+            if not allowed
+        ]
+        self.authorization_reason = " ".join(
+            reason for reason in dict.fromkeys(restrictions) if reason
+        ) or (
+            "The model or uncertainty artifact has no explicit automatic-commitment "
+            "authorization; runtime therefore fails closed."
+        )
+        self.model_version = str(
+            self.metadata.get(
+                "model_version",
+                f"{self.metadata['selected_model']}:{self.metadata['dataset_sha256'][:12]}",
+            )
+        )
 
     def predict(
         self,
@@ -152,13 +182,9 @@ class ProcessingTimePredictor:
                 else None
             ),
         )
-        warnings = [
-            self.calibration["coverage_statement"],
-            (
-                f"Demo calibration uses {self.calibration['calibration_rows']} simulated "
-                "jobs and does not authorize automatic operational decisions."
-            ),
-        ]
+        warnings = [self.calibration["coverage_statement"]]
+        if not self.artifact_commitment_allowed:
+            warnings.append(self.authorization_reason)
         if outside_observed:
             warnings.append(
                 "Quantity is outside the observed range for its closest comparable group."
@@ -192,6 +218,9 @@ class ProcessingTimePredictor:
             ),
             unit="production hours",
             selected_model=str(self.metadata["selected_model"]),
+            model_version=self.model_version,
+            artifact_commitment_allowed=self.artifact_commitment_allowed,
+            authorization_reason=self.authorization_reason,
             warnings=warnings,
         )
 

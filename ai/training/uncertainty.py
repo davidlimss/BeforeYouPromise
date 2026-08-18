@@ -31,6 +31,11 @@ class UncertaintyConfig:
     maximum_relative_interval_width: float = 0.50
     high_confidence_minimum_calibration_rows: int = 30
     high_confidence_minimum_comparable_rows: int = 10
+    automatic_commitment_allowed: bool = False
+    authorization_reason: str = (
+        "The uncertainty artifact has not been explicitly approved for automatic commitments."
+    )
+    calibration_notes: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -131,7 +136,7 @@ def calibrate_uncertainty(
         "nominal_coverage": resolved_config.nominal_coverage,
         "coverage_statement": (
             "Empirical finite-sample interval only. Formal marginal coverage is not claimed "
-            "because the same eight-row demo history influenced Phase 2 model selection."
+            "because model selection and uncertainty calibration use overlapping history."
         ),
         "selected_model": selected_model,
         "dataset_sha256": dataset_hash,
@@ -164,13 +169,24 @@ def calibrate_uncertainty(
                 "conservative processing-time fallback."
             ),
         },
+        "decision_policy": {
+            "automatic_commitment_allowed": (
+                resolved_config.automatic_commitment_allowed
+            ),
+            "authorization_reason": resolved_config.authorization_reason,
+        },
         "training_code_git_commit": _git_output("rev-parse", "HEAD"),
         "working_tree_dirty_at_start": bool(_git_output("status", "--porcelain")),
         "limitations": [
-            "Calibration contains only eight simulated jobs.",
+            f"Calibration contains {len(history)} eligible jobs.",
             "Leave-one-out residual intervals do not model heteroscedasticity reliably at this sample size.",
             "Categorical comparability requires an exact product-family/workcenter pair.",
-            "No automatic operational decision is authorized by this demo calibration.",
+            *resolved_config.calibration_notes,
+            *(
+                []
+                if resolved_config.automatic_commitment_allowed
+                else [resolved_config.authorization_reason]
+            ),
         ],
     }
     artifact_path = artifact_directory / "uncertainty_calibration.json"

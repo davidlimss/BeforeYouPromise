@@ -1,19 +1,20 @@
-# BeforeYouPromise — Phases 1–5 with frontend integration
+# BeforeYouPromise — data-driven promise decision engine
 
 > Know what you can safely promise.
 
-This repository implements one deterministic vertical slice:
+This repository implements one general, traceable decision pipeline:
 
 ```text
-current production jobs + one incoming order
+arbitrary valid production data + one incoming order
                     ↓
-             SAFE or NOT SAFE
+prediction + uncertainty + production constraints
                     ↓
-          traceable operational reason
+requested-scenario CP-SAT solve
+                    ↓
+ranked solved alternatives when needed
+                    ↓
+traceable promise decision
 ```
-
-No machine-learning model is trained or used in Phase 1. Processing time and workcenter
-must be supplied as operational inputs.
 
 ## Repository status
 
@@ -22,9 +23,17 @@ its layout and design tokens are preserved rather than replaced. The application
 FastAPI backend, canonical data ingestion, immutable production-state representation, OR-Tools
 CP-SAT feasibility solver, offline processing-time model comparison, uncertainty-aware inference,
 protected production feasibility, and ranked promise alternatives. The initial inspection is in
-[`docs/REPOSITORY_INSPECTION.md`](docs/REPOSITORY_INSPECTION.md).
+[`docs/REPOSITORY_INSPECTION.md`](docs/REPOSITORY_INSPECTION.md); the demo-assumption audit and
+runtime proof are in [`docs/GENERALITY_AUDIT.md`](docs/GENERALITY_AUDIT.md).
 
-## Phase 1 architecture
+The current Phase 6 evidence, honest readiness assessment, competition plan, and roadmap through
+pilot and production are consolidated in
+[`docs/STATUS_DAN_ROADMAP.md`](docs/STATUS_DAN_ROADMAP.md).
+
+For the complete current-state summary—features, architecture, data, ML results, API, UI, testing,
+risks, and remaining work—see [`docs/PROJECT_SUMMARY.md`](docs/PROJECT_SUMMARY.md).
+
+## Canonical runtime architecture
 
 ```text
 CSV / XLSX
@@ -35,16 +44,26 @@ canonical production records
     ↓
 current production state
     ↓
-fixed-workcenter CP-SAT feasibility
+incoming-order feature generation
     ↓
-SAFE_TO_PROMISE / DONT_PROMISE_THIS_DATE
+ML duration prediction + uncertainty/OOD guardrails
+    ↓
+conservative upper-bound duration
+    ↓
+requested-scenario CP-SAT feasibility
+    ↓ unsafe only
+algorithmic alternatives + CP-SAT solve + business ranking
+    ↓
+SAFE_TO_PROMISE / PROMISE_WITH_CHANGES /
+DONT_PROMISE_THIS_DATE / LOW_CONFIDENCE
 ```
 
-- `ai/preprocessing`: canonical Pydantic record, aliases, parsing, and validation.
-- `optimizer/capacity.py`: current jobs and per-workcenter remaining load.
-- `optimizer/scheduler.py`: deterministic hard-constraint scheduling.
+- `ai`: canonical ingestion, feature generation, prediction, and uncertainty.
+- `optimizer`: production state plus deterministic CP-SAT scheduling.
+- `decision`: scenario generation, ranking, and final decision policy.
 - `backend/app`: API schemas, local dataset storage, logging, and orchestration.
-- `tests`: CSV/XLSX, validation, production state, solver, and API integration.
+- `frontend`: presentation only; no decision logic.
+- `tests`: deterministic input fixtures, generality properties, and integration checks.
 
 ## Canonical data
 
@@ -96,7 +115,8 @@ offline inference:
 .\.venv\Scripts\python.exe -m ai.inference.run --quantity 480 --product-family A --workcenter M1
 ```
 
-The model is not connected to FastAPI or any UI.
+Runtime FastAPI analysis always invokes the persisted model and calibration before scheduling.
+The training commands remain offline and never run inside an API request.
 
 ## Phase 3 uncertainty-aware inference
 
@@ -113,12 +133,12 @@ conservative processing-time value.
 ## Phase 4 production feasibility
 
 Phase 4 connects the uncertainty-aware upper duration bound to the production-state engine. The
-new optimizer supports current commitments, flexible incoming-resource eligibility, exact setup
-transitions when setup data and a duration are supplied, optional overtime, completion timestamps,
+optimizer supports current commitments, flexible incoming-resource eligibility, exact setup
+transitions when setup data is supplied, optional overtime, completion timestamps,
 affected-job comparison, and quantified tardiness. The formulation is documented in
 [`docs/PHASE4_PRODUCTION_OPTIMIZATION.md`](docs/PHASE4_PRODUCTION_OPTIMIZATION.md).
 
-Omit `processing_time` to use the ML interval upper bound:
+Every request uses the ML interval upper bound; the API rejects a manual duration override:
 
 ```bash
 curl -X POST http://127.0.0.1:8000/api/v1/analyze-order \
@@ -136,8 +156,9 @@ curl -X POST http://127.0.0.1:8000/api/v1/analyze-order \
 
 `eligible_workcenters` may list alternatives to the primary `workcenter`. Existing jobs retain
 their uploaded fixed resource. A `LOW`-confidence ML result can be optimized and inspected, but it
-is not returned as safe to promise. The current `SIMULATED_DEMO` model is also never allowed to
-authorize a promise; mathematical capacity feasibility remains visible in `requested_scenario`.
+is not returned as safe to promise. Artifact authorization is explicit metadata rather than a
+dataset-name check. Missing or denied authorization fails closed while mathematical capacity
+feasibility remains visible in `requested_scenario`.
 
 ## Phase 5 alternative promise scenarios
 
@@ -195,7 +216,7 @@ curl -X POST http://127.0.0.1:8000/api/v1/production-data \
   -F "file=@data/demo/production_jobs.csv"
 ```
 
-Analyze a deterministic incoming order:
+Analyze an incoming order through the complete prediction-to-decision pipeline:
 
 ```bash
 curl -X POST http://127.0.0.1:8000/api/v1/analyze-order \
@@ -205,7 +226,6 @@ curl -X POST http://127.0.0.1:8000/api/v1/analyze-order \
     "quantity": 500,
     "requested_due_date": "2026-08-18",
     "workcenter": "M1",
-    "processing_time": 12,
     "planning_date": "2026-08-17"
   }'
 ```
@@ -226,9 +246,22 @@ Optional headless-Chrome journey and screenshot QA:
 .\.venv\Scripts\python.exe scripts\frontend_browser_smoke.py
 ```
 
+## Phase 6 data and advisory status
+
+The anonymous Kaggle furniture timing source was audited and rejected for training because target
+semantics, units, row grain, completion evidence, and lineage remain unresolved. The peer-reviewed
+Tremblet FJSP dataset was qualified only for offline, same-environment, plan-level makespan
+experiments.
+
+Tremblet artifacts remain `OFFLINE_BENCHMARK_ONLY`. They can provide technical advisory evidence
+through an explicit environment adapter, but cannot populate job-processing hours, prune Phase 5
+scenarios, or change a promise decision. CP-SAT remains the feasibility authority. See
+[`docs/PHASE6C_ADVISORY_AI_ARCHITECTURE.md`](docs/PHASE6C_ADVISORY_AI_ARCHITECTURE.md).
+
 ## Current limitations
 
-- No real manufacturing dataset is present.
+- No qualified actual-factory processing-duration dataset is present. The public Tremblet source is
+  a plan-level benchmark, not evidence of production performance at a partner factory.
 - The latest-upload pointer is process-global and not tenant-safe.
 - Capacity is uniform per weekday; resource-specific shifts, holidays, and downtime are absent.
 - Active jobs are re-sequenced because no frozen execution plan or progress percentage exists.
@@ -250,4 +283,5 @@ Optional headless-Chrome journey and screenshot QA:
 The approved UI is connected through decision review. There is no combined-lever search,
 authentication or tenant separation, commercial approval workflow, production-system write-back,
 or automatic customer communication. Selecting a recommendation records only a browser-side note.
-The persisted demo model and calibration require manual review and are not production-approved.
+The bundled sample artifact is explicitly not authorized for automatic commitments. Replace it
+with an artifact trained and governed on representative production history before operational use.

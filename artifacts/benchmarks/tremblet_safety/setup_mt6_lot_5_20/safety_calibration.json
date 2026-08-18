@@ -1,0 +1,263 @@
+{
+  "schema_version": "tremblet-safety-calibration-v1",
+  "generated_at_utc": "2026-08-17T10:46:53.252335+00:00",
+  "environment_id": "setup_mt6_lot_5_20",
+  "source_file": "IJPR_(5_20)_mt6.csv",
+  "source_file_sha256": "124713801d6bdb10fa53f0f831ada2528b21d2dda0ea204a541888b36f820bc4",
+  "target_name": "solver_found_plan_makespan",
+  "target_unit": "native_fjsp_time_unit",
+  "target_optimality_claim": "solver-found; global optimality is not asserted",
+  "authorization_status": "OFFLINE_BENCHMARK_ONLY",
+  "authorized_for_runtime_promise": false,
+  "point_model_status": "FROZEN_PHASE6B_TRAIN_ONLY",
+  "frozen_point_model": {
+    "model_path": "artifacts/benchmarks/tremblet/setup_mt6_lot_5_20/model.joblib",
+    "model_sha256": "2e5440dab17a9d93ae4f1b1c66911356b5c637d9224dd1cdf58e0c84b51d1152",
+    "preprocessing_path": "artifacts/benchmarks/tremblet/setup_mt6_lot_5_20/preprocessing.joblib",
+    "preprocessing_sha256": "aeefb6140c43c24c41bca7bad79d7fd7c7e94afe1768cef8e10550991aedf3dd",
+    "selected_candidate_id": "hist_gradient_boosting_slow",
+    "model_family": "hist_gradient_boosting"
+  },
+  "sample_use": {
+    "train_features": "support and load diagnostic thresholds only; point model was already fitted in Phase 6B",
+    "train_labels": "not accessed by Phase 6B.1",
+    "calibration_features_and_labels": "method comparison by held-out calibration cross-fit; final selected quantile fit on all calibration rows",
+    "old_final_test_features": "not accessed",
+    "old_final_test_labels": "not accessed",
+    "old_final_test_status": "EXPOSED_HISTORICAL_TEST",
+    "train_sample_id_sha256": "38dff5dbc00ce5cdd0dca34a9b12a5ac69f1d75e64adb409ad2657e98ef364e0",
+    "calibration_sample_id_sha256": "172eb869b04fbcfd35bed836b121aa0099b62a866103877a31917f7d5e08c289",
+    "test_sample_id_sha256_recorded_only": "bae486250d0905412f3749190b2131ff0d1f04e87483e5ee88dd2ae161fd658e"
+  },
+  "selected_method_id": "one_sided_upper_95",
+  "methods": {
+    "existing_symmetric_upper_90": {
+      "score_type": "absolute_residual",
+      "residual_formula": "absolute(actual - prediction)",
+      "upper_bound_formula": "prediction + finite_sample_quantile",
+      "nominal_coverage": 0.9,
+      "full_calibration_rows": 1500,
+      "finite_sample_rank": 1351,
+      "upper_margin_native_unit": 19.236907067320885,
+      "calibration_crossfit": {
+        "fold_count": 5,
+        "random_seed": 450355433,
+        "folds": [
+          {
+            "fold": 1,
+            "quantile_fit_rows": 1200,
+            "diagnostic_rows": 300,
+            "finite_sample_rank": 1081,
+            "upper_margin_native_unit": 19.640818208502083
+          },
+          {
+            "fold": 2,
+            "quantile_fit_rows": 1200,
+            "diagnostic_rows": 300,
+            "finite_sample_rank": 1081,
+            "upper_margin_native_unit": 18.937139016766878
+          },
+          {
+            "fold": 3,
+            "quantile_fit_rows": 1200,
+            "diagnostic_rows": 300,
+            "finite_sample_rank": 1081,
+            "upper_margin_native_unit": 19.670371704973263
+          },
+          {
+            "fold": 4,
+            "quantile_fit_rows": 1200,
+            "diagnostic_rows": 300,
+            "finite_sample_rank": 1081,
+            "upper_margin_native_unit": 19.561939131688177
+          },
+          {
+            "fold": 5,
+            "quantile_fit_rows": 1200,
+            "diagnostic_rows": 300,
+            "finite_sample_rank": 1081,
+            "upper_margin_native_unit": 18.937139016766878
+          }
+        ],
+        "metrics": {
+          "row_count": 1500,
+          "upper_coverage_rate": 0.9493333333333334,
+          "miss_rate": 0.050666666666666665,
+          "miss_count": 76,
+          "mean_miss_magnitude_native_unit": 5.262189205649149,
+          "p95_miss_magnitude_native_unit": 13.339383611290998,
+          "mean_upper_margin_native_unit": 19.349481415739454,
+          "normalized_upper_bound_width": 0.020513267456081122
+        }
+      }
+    },
+    "one_sided_upper_90": {
+      "score_type": "signed_underprediction_residual",
+      "residual_formula": "actual - prediction",
+      "upper_bound_formula": "prediction + finite_sample_quantile",
+      "nominal_coverage": 0.9,
+      "full_calibration_rows": 1500,
+      "finite_sample_rank": 1351,
+      "upper_margin_native_unit": 14.985737928191838,
+      "calibration_crossfit": {
+        "fold_count": 5,
+        "random_seed": 477922580,
+        "folds": [
+          {
+            "fold": 1,
+            "quantile_fit_rows": 1200,
+            "diagnostic_rows": 300,
+            "finite_sample_rank": 1081,
+            "upper_margin_native_unit": 15.02413729872228
+          },
+          {
+            "fold": 2,
+            "quantile_fit_rows": 1200,
+            "diagnostic_rows": 300,
+            "finite_sample_rank": 1081,
+            "upper_margin_native_unit": 14.35013160357289
+          },
+          {
+            "fold": 3,
+            "quantile_fit_rows": 1200,
+            "diagnostic_rows": 300,
+            "finite_sample_rank": 1081,
+            "upper_margin_native_unit": 15.17416799315663
+          },
+          {
+            "fold": 4,
+            "quantile_fit_rows": 1200,
+            "diagnostic_rows": 300,
+            "finite_sample_rank": 1081,
+            "upper_margin_native_unit": 15.062664173747294
+          },
+          {
+            "fold": 5,
+            "quantile_fit_rows": 1200,
+            "diagnostic_rows": 300,
+            "finite_sample_rank": 1081,
+            "upper_margin_native_unit": 15.134221786250805
+          }
+        ],
+        "metrics": {
+          "row_count": 1500,
+          "upper_coverage_rate": 0.9006666666666666,
+          "miss_rate": 0.09933333333333333,
+          "miss_count": 149,
+          "mean_miss_magnitude_native_unit": 5.957256725150008,
+          "p95_miss_magnitude_native_unit": 15.650037698242475,
+          "mean_upper_margin_native_unit": 14.949064571089979,
+          "normalized_upper_bound_width": 0.01584818492941902
+        }
+      }
+    },
+    "one_sided_upper_95": {
+      "score_type": "signed_underprediction_residual",
+      "residual_formula": "actual - prediction",
+      "upper_bound_formula": "prediction + finite_sample_quantile",
+      "nominal_coverage": 0.95,
+      "full_calibration_rows": 1500,
+      "finite_sample_rank": 1426,
+      "upper_margin_native_unit": 19.236907067320885,
+      "calibration_crossfit": {
+        "fold_count": 5,
+        "random_seed": 3608319278,
+        "folds": [
+          {
+            "fold": 1,
+            "quantile_fit_rows": 1200,
+            "diagnostic_rows": 300,
+            "finite_sample_rank": 1141,
+            "upper_margin_native_unit": 19.044460992026075
+          },
+          {
+            "fold": 2,
+            "quantile_fit_rows": 1200,
+            "diagnostic_rows": 300,
+            "finite_sample_rank": 1141,
+            "upper_margin_native_unit": 19.4852407811627
+          },
+          {
+            "fold": 3,
+            "quantile_fit_rows": 1200,
+            "diagnostic_rows": 300,
+            "finite_sample_rank": 1141,
+            "upper_margin_native_unit": 19.02240811682441
+          },
+          {
+            "fold": 4,
+            "quantile_fit_rows": 1200,
+            "diagnostic_rows": 300,
+            "finite_sample_rank": 1141,
+            "upper_margin_native_unit": 19.779844369843545
+          },
+          {
+            "fold": 5,
+            "quantile_fit_rows": 1200,
+            "diagnostic_rows": 300,
+            "finite_sample_rank": 1141,
+            "upper_margin_native_unit": 19.236907067320885
+          }
+        ],
+        "metrics": {
+          "row_count": 1500,
+          "upper_coverage_rate": 0.95,
+          "miss_rate": 0.05,
+          "miss_count": 75,
+          "mean_miss_magnitude_native_unit": 5.3351354398255175,
+          "p95_miss_magnitude_native_unit": 13.312906763470545,
+          "mean_upper_margin_native_unit": 19.31377226543552,
+          "normalized_upper_bound_width": 0.020475410557744916
+        }
+      }
+    }
+  },
+  "diagnostic_reference": {
+    "lot_load_definition": "sum of all product lot-size features",
+    "lot_load_train_tertile_thresholds": [
+      70.3308961127,
+      79.98546937510001
+    ],
+    "support_reference": {
+      "feature_minimum": {
+        "Lot size for product 0": 5.0065868523,
+        "Lot size for product 1": 5.0000734178,
+        "Lot size for product 2": 5.000576374,
+        "Lot size for product 3": 5.0001424638,
+        "Lot size for product 4": 5.0079993382,
+        "Lot size for product 5": 5.0043545177
+      },
+      "feature_maximum": {
+        "Lot size for product 0": 19.9979745473,
+        "Lot size for product 1": 19.9947688769,
+        "Lot size for product 2": 19.9984227714,
+        "Lot size for product 3": 19.9996474087,
+        "Lot size for product 4": 19.9936809243,
+        "Lot size for product 5": 19.9992246288
+      },
+      "feature_mean": {
+        "Lot size for product 0": 12.473821086908288,
+        "Lot size for product 1": 12.60445216296923,
+        "Lot size for product 2": 12.588096313702657,
+        "Lot size for product 3": 12.468251681627144,
+        "Lot size for product 4": 12.564295640429243,
+        "Lot size for product 5": 12.4455388251949
+      },
+      "feature_standard_deviation": {
+        "Lot size for product 0": 4.280279120676175,
+        "Lot size for product 1": 4.353687157801177,
+        "Lot size for product 2": 4.299862360553829,
+        "Lot size for product 3": 4.374615823801155,
+        "Lot size for product 4": 4.331985062209988,
+        "Lot size for product 5": 4.308830007096887
+      },
+      "normalized_distance_definition": "root_mean_square_feature_z_score",
+      "normalized_distance_edge_threshold": 1.277303536250674,
+      "total_lot_load_edge_bounds": [
+        57.535312222790004,
+        92.52670552115501
+      ],
+      "edge_rule": "Any feature outside TRAIN min/max, normalized distance above the TRAIN 95th percentile, or total lot load outside TRAIN 5th/95th percentiles."
+    }
+  }
+}

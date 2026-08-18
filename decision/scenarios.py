@@ -1,13 +1,12 @@
-"""Deterministic Phase 5 alternative promise scenario generation and ranking."""
+"""Data-driven alternative promise scenario generation and ranking."""
 
 from __future__ import annotations
 
 from dataclasses import dataclass
 from datetime import date, datetime, timedelta
-from typing import Callable
+from typing import Callable, Protocol
 
-from backend.app.config.settings import Settings
-from backend.app.schemas.orders import (
+from decision.contracts import (
     AlternativeScenario,
     AnalyzeOrderRequest,
     DurationPrediction,
@@ -37,9 +36,14 @@ _SCENARIO_TYPE_ORDER = {
 }
 
 DurationResolver = Callable[
-    [float, tuple[str, ...], float | None],
+    [float, tuple[str, ...]],
     tuple[dict[str, int], list[DurationPrediction], str],
 ]
+
+
+class ScenarioSettings(Protocol):
+    daily_capacity_hours: int
+    workday_start_hour: int
 
 
 @dataclass(frozen=True)
@@ -57,7 +61,7 @@ class AlternativeScenarioGenerator:
         self,
         *,
         optimizer: ProductionFeasibilityOptimizer,
-        settings: Settings,
+        settings: ScenarioSettings,
         duration_resolver: DurationResolver,
     ) -> None:
         self.optimizer = optimizer
@@ -372,25 +376,13 @@ class AlternativeScenarioGenerator:
         for fraction in request.scenario_policy.partial_delivery_fractions:
             partial_quantity = round(request.quantity * fraction, 6)
             remaining_quantity = round(request.quantity - partial_quantity, 6)
-            supplied_partial = (
-                request.processing_time * fraction
-                if request.processing_time is not None
-                else None
-            )
-            supplied_remainder = (
-                request.processing_time * (1 - fraction)
-                if request.processing_time is not None
-                else None
-            )
             partial_durations, partial_predictions, _source = self.duration_resolver(
                 partial_quantity,
                 (request.workcenter,),
-                supplied_partial,
             )
             remainder_durations, remainder_predictions, _source = self.duration_resolver(
                 remaining_quantity,
                 (request.workcenter,),
-                supplied_remainder,
             )
             partial_job = _incoming_job(
                 request=request,
@@ -520,8 +512,6 @@ class AlternativeScenarioGenerator:
                     ),
                 )
             )
-            if feasible:
-                break
         return candidates, total_runtime
 
     def _resource_reassignment(
@@ -697,6 +687,7 @@ def _scenario(
         extra_cost=round(extra_cost, 2),
         affected_jobs=list(result.affected_job_ids),
         confidence_label=_worst_confidence(predictions),
+        duration_predictions=predictions,
         solver_status=result.solver_status,
         runtime_ms=result.runtime_ms,
     )

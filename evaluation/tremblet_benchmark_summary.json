@@ -1,0 +1,366 @@
+{
+  "schema_version": "tremblet-offline-benchmark-summary-v1",
+  "generated_at_utc": "2026-08-17T10:17:10.877023+00:00",
+  "dataset_doi": "10.5281/zenodo.8081180",
+  "source_archive_sha256": "8f4ba86ec5c50c69c4897e247452d40fc106c726733be458bd50306e0a2244e0",
+  "experimental_regime": "IN_INSTANCE_GENERALIZATION",
+  "target_name": "solver_found_plan_makespan",
+  "target_unit": "native_fjsp_time_unit",
+  "target_optimality_claim": "solver-found; global optimality is not asserted",
+  "global_random_seed": 42,
+  "split_strategy": {
+    "train_fraction": 0.7,
+    "calibration_fraction": 0.15,
+    "final_test_fraction": 0.15,
+    "model_selection": "3-fold cross-validation within TRAIN only",
+    "uncertainty_calibration": "CALIBRATION only",
+    "final_evaluation": "untouched FINAL TEST only"
+  },
+  "candidate_grid": [
+    {
+      "candidate_id": "train_mean",
+      "model_family": "train_mean",
+      "hyperparameters": {},
+      "simplicity_order": 0
+    },
+    {
+      "candidate_id": "train_median",
+      "model_family": "train_median",
+      "hyperparameters": {},
+      "simplicity_order": 1
+    },
+    {
+      "candidate_id": "ridge_alpha_0_1",
+      "model_family": "ridge",
+      "hyperparameters": {
+        "alpha": 0.1
+      },
+      "simplicity_order": 2
+    },
+    {
+      "candidate_id": "ridge_alpha_1",
+      "model_family": "ridge",
+      "hyperparameters": {
+        "alpha": 1.0
+      },
+      "simplicity_order": 2
+    },
+    {
+      "candidate_id": "ridge_alpha_10",
+      "model_family": "ridge",
+      "hyperparameters": {
+        "alpha": 10.0
+      },
+      "simplicity_order": 2
+    },
+    {
+      "candidate_id": "hist_gradient_boosting_leaf31",
+      "model_family": "hist_gradient_boosting",
+      "hyperparameters": {
+        "learning_rate": 0.08,
+        "max_iter": 200,
+        "max_leaf_nodes": 31,
+        "l2_regularization": 0.0
+      },
+      "simplicity_order": 3
+    },
+    {
+      "candidate_id": "hist_gradient_boosting_slow",
+      "model_family": "hist_gradient_boosting",
+      "hyperparameters": {
+        "learning_rate": 0.05,
+        "max_iter": 300,
+        "max_leaf_nodes": 31,
+        "l2_regularization": 0.1
+      },
+      "simplicity_order": 3
+    },
+    {
+      "candidate_id": "hist_gradient_boosting_leaf63",
+      "model_family": "hist_gradient_boosting",
+      "hyperparameters": {
+        "learning_rate": 0.08,
+        "max_iter": 200,
+        "max_leaf_nodes": 63,
+        "l2_regularization": 0.1
+      },
+      "simplicity_order": 3
+    },
+    {
+      "candidate_id": "random_forest_leaf1",
+      "model_family": "random_forest",
+      "hyperparameters": {
+        "n_estimators": 96,
+        "max_depth": 16,
+        "min_samples_leaf": 1,
+        "max_features": 1.0
+      },
+      "simplicity_order": 4
+    },
+    {
+      "candidate_id": "random_forest_leaf3",
+      "model_family": "random_forest",
+      "hyperparameters": {
+        "n_estimators": 96,
+        "max_depth": 16,
+        "min_samples_leaf": 3,
+        "max_features": 1.0
+      },
+      "simplicity_order": 4
+    },
+    {
+      "candidate_id": "extra_trees_leaf1",
+      "model_family": "extra_trees",
+      "hyperparameters": {
+        "n_estimators": 96,
+        "max_depth": 16,
+        "min_samples_leaf": 1,
+        "max_features": 1.0
+      },
+      "simplicity_order": 5
+    },
+    {
+      "candidate_id": "extra_trees_leaf3",
+      "model_family": "extra_trees",
+      "hyperparameters": {
+        "n_estimators": 96,
+        "max_depth": 16,
+        "min_samples_leaf": 3,
+        "max_features": 1.0
+      },
+      "simplicity_order": 5
+    }
+  ],
+  "optional_xgboost": {
+    "installed": true,
+    "included": false,
+    "reason": "Required scikit-learn linear and ensemble families already provide a bounded, portable comparison; another framework was not justified for this MVP benchmark."
+  },
+  "primary": {
+    "environment_count": 9,
+    "results_file": "evaluation/tremblet_primary_results.csv",
+    "macro": {
+      "environment_count": 9,
+      "macro_mean": {
+        "nmae": 0.010026646546375867,
+        "nrmse": 0.012644686796789392,
+        "r2": 0.9364730471726495,
+        "empirical_coverage_90": 0.8921973992646879,
+        "conservative_coverage_rate": 0.940991388457078,
+        "normalized_interval_width_90": 0.040476833581039956,
+        "under_prediction_rate": 0.4981504675895082,
+        "normalized_mean_under_prediction_magnitude": 0.010269140156992663,
+        "median_inference_ms": 4.0105,
+        "p95_inference_ms": 6.682020000000002,
+        "normal_support_nmae": 0.009756471858935365,
+        "edge_support_nmae": 0.0116436895857461
+      },
+      "macro_median": {
+        "nmae": 0.0104118611949323,
+        "nrmse": 0.0131198563467428,
+        "r2": 0.9759672537541147,
+        "empirical_coverage_90": 0.8887408394403731,
+        "conservative_coverage_rate": 0.944,
+        "normalized_interval_width_90": 0.0415651319499823,
+        "under_prediction_rate": 0.5013333333333333,
+        "normalized_mean_under_prediction_magnitude": 0.010483189646488552,
+        "median_inference_ms": 1.68995,
+        "p95_inference_ms": 2.7969550000000005,
+        "normal_support_nmae": 0.00980820417168,
+        "edge_support_nmae": 0.0125587079893091
+      },
+      "selected_model_counts": {
+        "hist_gradient_boosting": 4,
+        "ridge": 5
+      }
+    },
+    "family_validation": {
+      "scope": "best declared configuration per family and environment; TRAIN-only cross-validation",
+      "families": {
+        "extra_trees": {
+          "environment_count": 9,
+          "best_configuration_validation_nmae_mean": 0.017396052661325077,
+          "best_configuration_validation_nmae_median": 0.0176170877382217,
+          "best_configuration_validation_nmae_standard_deviation": 0.005558240475706661,
+          "best_configuration_validation_nmae_maximum": 0.0269424996148997,
+          "selected_environment_count": 0
+        },
+        "hist_gradient_boosting": {
+          "environment_count": 9,
+          "best_configuration_validation_nmae_mean": 0.01174817940374269,
+          "best_configuration_validation_nmae_median": 0.0115366821681509,
+          "best_configuration_validation_nmae_standard_deviation": 0.003720780021344197,
+          "best_configuration_validation_nmae_maximum": 0.0171394943987564,
+          "selected_environment_count": 4
+        },
+        "random_forest": {
+          "environment_count": 9,
+          "best_configuration_validation_nmae_mean": 0.019231964732243714,
+          "best_configuration_validation_nmae_median": 0.0185057529959264,
+          "best_configuration_validation_nmae_standard_deviation": 0.005211403012602267,
+          "best_configuration_validation_nmae_maximum": 0.0279394821258026,
+          "selected_environment_count": 0
+        },
+        "ridge": {
+          "environment_count": 9,
+          "best_configuration_validation_nmae_mean": 0.01327476531478761,
+          "best_configuration_validation_nmae_median": 0.012718322961508,
+          "best_configuration_validation_nmae_standard_deviation": 0.005268583314695668,
+          "best_configuration_validation_nmae_maximum": 0.0246910313147941,
+          "selected_environment_count": 5
+        },
+        "train_mean": {
+          "environment_count": 9,
+          "best_configuration_validation_nmae_mean": 0.05841964390370426,
+          "best_configuration_validation_nmae_median": 0.0509606664982843,
+          "best_configuration_validation_nmae_standard_deviation": 0.023147758851113066,
+          "best_configuration_validation_nmae_maximum": 0.1028929559104755,
+          "selected_environment_count": 0
+        },
+        "train_median": {
+          "environment_count": 9,
+          "best_configuration_validation_nmae_mean": 0.05840984130214977,
+          "best_configuration_validation_nmae_median": 0.0509582563466064,
+          "best_configuration_validation_nmae_standard_deviation": 0.023144134120971712,
+          "best_configuration_validation_nmae_maximum": 0.1028988712016392,
+          "selected_environment_count": 0
+        }
+      },
+      "most_consistent_nonbaseline_family": "hist_gradient_boosting",
+      "consistency_definition": "Lowest macro mean validation NMAE; standard deviation and family name break ties."
+    }
+  },
+  "supplementary": {
+    "environment_count": 13,
+    "results_file": "evaluation/tremblet_supplementary_results.csv",
+    "macro": {
+      "environment_count": 13,
+      "macro_mean": {
+        "nmae": 0.010764298509485284,
+        "nrmse": 0.014098494396662246,
+        "r2": 0.978232814260486,
+        "empirical_coverage_90": 0.8996566391636344,
+        "conservative_coverage_rate": 0.935273919950802,
+        "normalized_interval_width_90": 0.04348894547767276,
+        "under_prediction_rate": 0.46451083892789424,
+        "normalized_mean_under_prediction_magnitude": 0.011719922010922175,
+        "median_inference_ms": 3.565823076923077,
+        "p95_inference_ms": 4.719489615384616,
+        "normal_support_nmae": 0.010391161531499384,
+        "edge_support_nmae": 0.012790525364388385
+      },
+      "macro_median": {
+        "nmae": 0.0121724090441124,
+        "nrmse": 0.0156453156193785,
+        "r2": 0.978164305736434,
+        "empirical_coverage_90": 0.8974017321785477,
+        "conservative_coverage_rate": 0.9367088607594936,
+        "normalized_interval_width_90": 0.0510183450966662,
+        "under_prediction_rate": 0.4650233177881412,
+        "normalized_mean_under_prediction_magnitude": 0.012973370999276618,
+        "median_inference_ms": 1.46995,
+        "p95_inference_ms": 1.99037,
+        "normal_support_nmae": 0.011658034715721,
+        "edge_support_nmae": 0.0153491556511488
+      },
+      "selected_model_counts": {
+        "hist_gradient_boosting": 5,
+        "ridge": 8
+      }
+    },
+    "family_validation": {
+      "scope": "best declared configuration per family and environment; TRAIN-only cross-validation",
+      "families": {
+        "extra_trees": {
+          "environment_count": 13,
+          "best_configuration_validation_nmae_mean": 0.02994712035585089,
+          "best_configuration_validation_nmae_median": 0.0340908516483753,
+          "best_configuration_validation_nmae_standard_deviation": 0.006958474191225851,
+          "best_configuration_validation_nmae_maximum": 0.0366991898227551,
+          "selected_environment_count": 0
+        },
+        "hist_gradient_boosting": {
+          "environment_count": 13,
+          "best_configuration_validation_nmae_mean": 0.01682442566903409,
+          "best_configuration_validation_nmae_median": 0.0175437730011859,
+          "best_configuration_validation_nmae_standard_deviation": 0.002514731113415657,
+          "best_configuration_validation_nmae_maximum": 0.0200063093170083,
+          "selected_environment_count": 5
+        },
+        "random_forest": {
+          "environment_count": 13,
+          "best_configuration_validation_nmae_mean": 0.0322479180290696,
+          "best_configuration_validation_nmae_median": 0.0358963464602556,
+          "best_configuration_validation_nmae_standard_deviation": 0.006769934823099449,
+          "best_configuration_validation_nmae_maximum": 0.038545931587786,
+          "selected_environment_count": 0
+        },
+        "ridge": {
+          "environment_count": 13,
+          "best_configuration_validation_nmae_mean": 0.01780995590167483,
+          "best_configuration_validation_nmae_median": 0.015071046265929,
+          "best_configuration_validation_nmae_standard_deviation": 0.013579965894695857,
+          "best_configuration_validation_nmae_maximum": 0.0522417473507417,
+          "selected_environment_count": 8
+        },
+        "train_mean": {
+          "environment_count": 13,
+          "best_configuration_validation_nmae_mean": 0.08647362195139342,
+          "best_configuration_validation_nmae_median": 0.0847353862022836,
+          "best_configuration_validation_nmae_standard_deviation": 0.016974964357233623,
+          "best_configuration_validation_nmae_maximum": 0.132312463789678,
+          "selected_environment_count": 0
+        },
+        "train_median": {
+          "environment_count": 13,
+          "best_configuration_validation_nmae_mean": 0.08645227709513814,
+          "best_configuration_validation_nmae_median": 0.0845683554405608,
+          "best_configuration_validation_nmae_standard_deviation": 0.016971995996787344,
+          "best_configuration_validation_nmae_maximum": 0.132327731295888,
+          "selected_environment_count": 0
+        }
+      },
+      "most_consistent_nonbaseline_family": "hist_gradient_boosting",
+      "consistency_definition": "Lowest macro mean validation NMAE; standard deviation and family name break ties."
+    }
+  },
+  "error_analysis_file": "evaluation/tremblet_error_analysis.csv",
+  "validation_results_file": "evaluation/tremblet_validation_results.csv",
+  "split_directory": "evaluation/splits",
+  "artifact_root": "artifacts/benchmarks/tremblet",
+  "authorization_status": "OFFLINE_BENCHMARK_ONLY",
+  "authorized_for_runtime_promise": false,
+  "runtime_integration_performed": false,
+  "architecture_adaptation": {
+    "decision": "DO_NOT_PROCEED",
+    "predeclared_evidence_checks": {
+      "macro_nmae_at_most_5_percent": true,
+      "every_environment_nmae_at_most_10_percent": true,
+      "macro_relative_nmae_improvement_over_best_simple_baseline_at_least_20_percent": true,
+      "macro_90_interval_coverage_between_88_and_92_percent": true,
+      "minimum_conservative_coverage_at_least_93_percent": false,
+      "every_environment_p95_inference_below_100_ms": true
+    },
+    "macro_model_nmae": 0.010026646546375867,
+    "macro_best_simple_baseline_nmae": 0.057859552465524704,
+    "relative_nmae_improvement_over_best_simple_baseline": 0.8267071534583648,
+    "scope": "Decision only authorizes review/design of a separate plan-level architecture. It does not authorize runtime integration or customer promises."
+  },
+  "software_and_machine": {
+    "python": "3.13.9",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "processor": "AMD64 Family 25 Model 68 Stepping 1, AuthenticAMD",
+    "numpy": "2.3.5",
+    "pandas": "2.3.3",
+    "scikit_learn": "1.7.2",
+    "joblib": "1.5.2"
+  },
+  "git_commit": "253ab4deaa4f75d9b0f0c5ad3d0c1d9d5b8f92a1",
+  "working_tree_dirty_at_start": true,
+  "reproduction_command": ".\\.venv\\Scripts\\python.exe -m ai.training.tremblet_benchmark --seed 42",
+  "reporting_refresh": {
+    "refreshed_at_utc": "2026-08-17T10:28:57.142444+00:00",
+    "source": "stored FINAL TEST predictions",
+    "final_test_repredicted": false
+  }
+}

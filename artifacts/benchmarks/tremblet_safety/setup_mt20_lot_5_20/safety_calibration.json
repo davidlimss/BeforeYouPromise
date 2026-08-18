@@ -1,0 +1,319 @@
+{
+  "schema_version": "tremblet-safety-calibration-v1",
+  "generated_at_utc": "2026-08-17T10:46:54.749995+00:00",
+  "environment_id": "setup_mt20_lot_5_20",
+  "source_file": "IJPR_(5_20)_mt20.csv",
+  "source_file_sha256": "bbe540a8cb0a41381020de83e6fc547344d860da54d345c43b0a7bf4e2614bda",
+  "target_name": "solver_found_plan_makespan",
+  "target_unit": "native_fjsp_time_unit",
+  "target_optimality_claim": "solver-found; global optimality is not asserted",
+  "authorization_status": "OFFLINE_BENCHMARK_ONLY",
+  "authorized_for_runtime_promise": false,
+  "point_model_status": "FROZEN_PHASE6B_TRAIN_ONLY",
+  "frozen_point_model": {
+    "model_path": "artifacts/benchmarks/tremblet/setup_mt20_lot_5_20/model.joblib",
+    "model_sha256": "e9b8677834890bd0dc1405e63c0d9b628b7fd45b862c5d7929176b4c627f90d7",
+    "preprocessing_path": "artifacts/benchmarks/tremblet/setup_mt20_lot_5_20/preprocessing.joblib",
+    "preprocessing_sha256": "b8bf3838e18c0b1cc14873f9297fb0c8db6e6b5850ee4a1dc6455082fbe4a3f1",
+    "selected_candidate_id": "ridge_alpha_0_1",
+    "model_family": "ridge"
+  },
+  "sample_use": {
+    "train_features": "support and load diagnostic thresholds only; point model was already fitted in Phase 6B",
+    "train_labels": "not accessed by Phase 6B.1",
+    "calibration_features_and_labels": "method comparison by held-out calibration cross-fit; final selected quantile fit on all calibration rows",
+    "old_final_test_features": "not accessed",
+    "old_final_test_labels": "not accessed",
+    "old_final_test_status": "EXPOSED_HISTORICAL_TEST",
+    "train_sample_id_sha256": "208f1ba28b41af5e5d052e0ec36f128f4ce1d54caa85579fe46c0ae347db3ba3",
+    "calibration_sample_id_sha256": "1be8a026567e40b1d9876fe4f153e80a7d996bf797d2b942273169900f7feaaa",
+    "test_sample_id_sha256_recorded_only": "8b99ddab3244b6d53dad4f13d4209107179f802d0e80969de09941ccd4c0f818"
+  },
+  "selected_method_id": "one_sided_upper_95",
+  "methods": {
+    "existing_symmetric_upper_90": {
+      "score_type": "absolute_residual",
+      "residual_formula": "absolute(actual - prediction)",
+      "upper_bound_formula": "prediction + finite_sample_quantile",
+      "nominal_coverage": 0.9,
+      "full_calibration_rows": 1500,
+      "finite_sample_rank": 1351,
+      "upper_margin_native_unit": 577.883776569699,
+      "calibration_crossfit": {
+        "fold_count": 5,
+        "random_seed": 992803764,
+        "folds": [
+          {
+            "fold": 1,
+            "quantile_fit_rows": 1200,
+            "diagnostic_rows": 300,
+            "finite_sample_rank": 1081,
+            "upper_margin_native_unit": 595.4101825016405
+          },
+          {
+            "fold": 2,
+            "quantile_fit_rows": 1200,
+            "diagnostic_rows": 300,
+            "finite_sample_rank": 1081,
+            "upper_margin_native_unit": 559.5453557931432
+          },
+          {
+            "fold": 3,
+            "quantile_fit_rows": 1200,
+            "diagnostic_rows": 300,
+            "finite_sample_rank": 1081,
+            "upper_margin_native_unit": 585.4477907866931
+          },
+          {
+            "fold": 4,
+            "quantile_fit_rows": 1200,
+            "diagnostic_rows": 300,
+            "finite_sample_rank": 1081,
+            "upper_margin_native_unit": 567.8320406227831
+          },
+          {
+            "fold": 5,
+            "quantile_fit_rows": 1200,
+            "diagnostic_rows": 300,
+            "finite_sample_rank": 1081,
+            "upper_margin_native_unit": 582.9362910479394
+          }
+        ],
+        "metrics": {
+          "row_count": 1500,
+          "upper_coverage_rate": 0.928,
+          "miss_rate": 0.072,
+          "miss_count": 108,
+          "mean_miss_magnitude_native_unit": 206.96361511366328,
+          "p95_miss_magnitude_native_unit": 590.4762383235657,
+          "mean_upper_margin_native_unit": 578.2343321504399,
+          "normalized_upper_bound_width": 0.02550113977198518
+        }
+      }
+    },
+    "one_sided_upper_90": {
+      "score_type": "signed_underprediction_residual",
+      "residual_formula": "actual - prediction",
+      "upper_bound_formula": "prediction + finite_sample_quantile",
+      "nominal_coverage": 0.9,
+      "full_calibration_rows": 1500,
+      "finite_sample_rank": 1351,
+      "upper_margin_native_unit": 503.1224177569202,
+      "calibration_crossfit": {
+        "fold_count": 5,
+        "random_seed": 1707716155,
+        "folds": [
+          {
+            "fold": 1,
+            "quantile_fit_rows": 1200,
+            "diagnostic_rows": 300,
+            "finite_sample_rank": 1081,
+            "upper_margin_native_unit": 488.22410705254515
+          },
+          {
+            "fold": 2,
+            "quantile_fit_rows": 1200,
+            "diagnostic_rows": 300,
+            "finite_sample_rank": 1081,
+            "upper_margin_native_unit": 481.0286917498888
+          },
+          {
+            "fold": 3,
+            "quantile_fit_rows": 1200,
+            "diagnostic_rows": 300,
+            "finite_sample_rank": 1081,
+            "upper_margin_native_unit": 506.57153016277516
+          },
+          {
+            "fold": 4,
+            "quantile_fit_rows": 1200,
+            "diagnostic_rows": 300,
+            "finite_sample_rank": 1081,
+            "upper_margin_native_unit": 510.46356187550555
+          },
+          {
+            "fold": 5,
+            "quantile_fit_rows": 1200,
+            "diagnostic_rows": 300,
+            "finite_sample_rank": 1081,
+            "upper_margin_native_unit": 511.7999342863113
+          }
+        ],
+        "metrics": {
+          "row_count": 1500,
+          "upper_coverage_rate": 0.9,
+          "miss_rate": 0.1,
+          "miss_count": 150,
+          "mean_miss_magnitude_native_unit": 215.81900058726586,
+          "p95_miss_magnitude_native_unit": 581.8059385098669,
+          "mean_upper_margin_native_unit": 499.61756502540516,
+          "normalized_upper_bound_width": 0.02203400360346808
+        }
+      }
+    },
+    "one_sided_upper_95": {
+      "score_type": "signed_underprediction_residual",
+      "residual_formula": "actual - prediction",
+      "upper_bound_formula": "prediction + finite_sample_quantile",
+      "nominal_coverage": 0.95,
+      "full_calibration_rows": 1500,
+      "finite_sample_rank": 1426,
+      "upper_margin_native_unit": 678.9011904607069,
+      "calibration_crossfit": {
+        "fold_count": 5,
+        "random_seed": 1196946022,
+        "folds": [
+          {
+            "fold": 1,
+            "quantile_fit_rows": 1200,
+            "diagnostic_rows": 300,
+            "finite_sample_rank": 1141,
+            "upper_margin_native_unit": 678.9011904607069
+          },
+          {
+            "fold": 2,
+            "quantile_fit_rows": 1200,
+            "diagnostic_rows": 300,
+            "finite_sample_rank": 1141,
+            "upper_margin_native_unit": 664.6255615017544
+          },
+          {
+            "fold": 3,
+            "quantile_fit_rows": 1200,
+            "diagnostic_rows": 300,
+            "finite_sample_rank": 1141,
+            "upper_margin_native_unit": 684.0798882057788
+          },
+          {
+            "fold": 4,
+            "quantile_fit_rows": 1200,
+            "diagnostic_rows": 300,
+            "finite_sample_rank": 1141,
+            "upper_margin_native_unit": 700.8585726612546
+          },
+          {
+            "fold": 5,
+            "quantile_fit_rows": 1200,
+            "diagnostic_rows": 300,
+            "finite_sample_rank": 1141,
+            "upper_margin_native_unit": 649.3391246842766
+          }
+        ],
+        "metrics": {
+          "row_count": 1500,
+          "upper_coverage_rate": 0.95,
+          "miss_rate": 0.05,
+          "miss_count": 75,
+          "mean_miss_magnitude_native_unit": 182.9962171978975,
+          "p95_miss_magnitude_native_unit": 537.5940299817179,
+          "mean_upper_margin_native_unit": 675.5608675027543,
+          "normalized_upper_bound_width": 0.02979340926126327
+        }
+      }
+    }
+  },
+  "diagnostic_reference": {
+    "lot_load_definition": "sum of all product lot-size features",
+    "lot_load_train_tertile_thresholds": [
+      241.68129260008598,
+      258.6924418721335
+    ],
+    "support_reference": {
+      "feature_minimum": {
+        "Lot size for product 0": 5.0006799849517325,
+        "Lot size for product 1": 5.000333719833992,
+        "Lot size for product 2": 5.000108326024551,
+        "Lot size for product 3": 5.0011910598102425,
+        "Lot size for product 4": 5.000035816335728,
+        "Lot size for product 5": 5.00231614763203,
+        "Lot size for product 6": 5.001373979265324,
+        "Lot size for product 7": 5.001170332504266,
+        "Lot size for product 8": 5.009666778762175,
+        "Lot size for product 9": 5.001723284523592,
+        "Lot size for product 10": 5.000010974336463,
+        "Lot size for product 11": 5.0003577135429484,
+        "Lot size for product 12": 5.0059940827492,
+        "Lot size for product 13": 5.003667011083489,
+        "Lot size for product 14": 5.0038535781859474,
+        "Lot size for product 15": 5.000552891037207,
+        "Lot size for product 16": 5.000402055347177,
+        "Lot size for product 17": 5.001860266359673,
+        "Lot size for product 18": 5.001844526809881,
+        "Lot size for product 19": 5.002708493423917
+      },
+      "feature_maximum": {
+        "Lot size for product 0": 19.99886861335525,
+        "Lot size for product 1": 19.9981173890192,
+        "Lot size for product 2": 19.996781108797585,
+        "Lot size for product 3": 19.99958300569762,
+        "Lot size for product 4": 19.99723723354045,
+        "Lot size for product 5": 19.99605441449298,
+        "Lot size for product 6": 19.996502004264567,
+        "Lot size for product 7": 19.999542158491504,
+        "Lot size for product 8": 19.998127376677232,
+        "Lot size for product 9": 19.998786679533968,
+        "Lot size for product 10": 19.997210032024505,
+        "Lot size for product 11": 19.99882053864622,
+        "Lot size for product 12": 19.99675238672925,
+        "Lot size for product 13": 19.997355433691112,
+        "Lot size for product 14": 19.999331757260123,
+        "Lot size for product 15": 19.999039155236925,
+        "Lot size for product 16": 19.99619618076911,
+        "Lot size for product 17": 19.998929367165346,
+        "Lot size for product 18": 19.99580789092488,
+        "Lot size for product 19": 19.996946116572097
+      },
+      "feature_mean": {
+        "Lot size for product 0": 12.460094999575405,
+        "Lot size for product 1": 12.430497537245516,
+        "Lot size for product 2": 12.532177762410116,
+        "Lot size for product 3": 12.51516735302417,
+        "Lot size for product 4": 12.528834118005742,
+        "Lot size for product 5": 12.447617231366731,
+        "Lot size for product 6": 12.510534089212822,
+        "Lot size for product 7": 12.498898717720072,
+        "Lot size for product 8": 12.573116831063698,
+        "Lot size for product 9": 12.50766451672311,
+        "Lot size for product 10": 12.633606314318929,
+        "Lot size for product 11": 12.469132073615329,
+        "Lot size for product 12": 12.521954828087898,
+        "Lot size for product 13": 12.483146568665326,
+        "Lot size for product 14": 12.452021405005462,
+        "Lot size for product 15": 12.637405977770646,
+        "Lot size for product 16": 12.47859003962486,
+        "Lot size for product 17": 12.524797623833537,
+        "Lot size for product 18": 12.447731623857875,
+        "Lot size for product 19": 12.498249915173647
+      },
+      "feature_standard_deviation": {
+        "Lot size for product 0": 4.3383220207289215,
+        "Lot size for product 1": 4.352099201864259,
+        "Lot size for product 2": 4.339819476092907,
+        "Lot size for product 3": 4.351883763295913,
+        "Lot size for product 4": 4.2737673383872075,
+        "Lot size for product 5": 4.307821799260862,
+        "Lot size for product 6": 4.358983278829414,
+        "Lot size for product 7": 4.319515605561325,
+        "Lot size for product 8": 4.285410263343329,
+        "Lot size for product 9": 4.339349557543209,
+        "Lot size for product 10": 4.330534582667815,
+        "Lot size for product 11": 4.3228675777143675,
+        "Lot size for product 12": 4.312922020947027,
+        "Lot size for product 13": 4.310881037239089,
+        "Lot size for product 14": 4.32422817228074,
+        "Lot size for product 15": 4.314355619031381,
+        "Lot size for product 16": 4.34362849769908,
+        "Lot size for product 17": 4.344425269425574,
+        "Lot size for product 18": 4.317134388181857,
+        "Lot size for product 19": 4.342029041688274
+      },
+      "normalized_distance_definition": "root_mean_square_feature_z_score",
+      "normalized_distance_edge_threshold": 1.1554408736057784,
+      "total_lot_load_edge_bounds": [
+        218.3527088973749,
+        281.79147776987185
+      ],
+      "edge_rule": "Any feature outside TRAIN min/max, normalized distance above the TRAIN 95th percentile, or total lot load outside TRAIN 5th/95th percentiles."
+    }
+  }
+}

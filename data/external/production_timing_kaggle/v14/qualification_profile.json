@@ -1,0 +1,274 @@
+{
+  "audit_schema_version": "production-timing-qualification-v1",
+  "archive": {
+    "path": "data/external/production_timing_kaggle/v14/original/production-timing-v14.zip",
+    "bytes": 300012,
+    "sha256": "faca129aee76f76afef509d1fe48282f403f6c471f127ca1c472543adf30fa22",
+    "zip_integrity": "PASS"
+  },
+  "tables": {
+    "data actual time work 2023.csv": {
+      "filename": "data actual time work 2023.csv",
+      "sha256": "50dd297765bc26c22fcabb4504bf6547fa8e0b6ad255c55e2c703c6960fa9a51",
+      "bytes": 1033011,
+      "row_count": 11033,
+      "column_count": 10,
+      "columns": [
+        "Posting Date",
+        "Order No.",
+        "Item",
+        "Quantity",
+        "Department",
+        "Time",
+        "Direct \nCost",
+        "Overhead \nCost",
+        "Departement Code",
+        "Sales order"
+      ],
+      "dtypes": {
+        "Posting Date": "object",
+        "Order No.": "object",
+        "Item": "object",
+        "Quantity": "float64",
+        "Department": "object",
+        "Time": "float64",
+        "Direct \nCost": "float64",
+        "Overhead \nCost": "float64",
+        "Departement Code": "object",
+        "Sales order": "object"
+      },
+      "missing_by_column": {
+        "Posting Date": 0,
+        "Order No.": 0,
+        "Item": 0,
+        "Quantity": 0,
+        "Department": 0,
+        "Time": 0,
+        "Direct \nCost": 0,
+        "Overhead \nCost": 0,
+        "Departement Code": 0,
+        "Sales order": 0
+      },
+      "exact_duplicate_rows": 0,
+      "unique_values_by_column": {
+        "Posting Date": 150,
+        "Order No.": 3990,
+        "Item": 120,
+        "Quantity": 424,
+        "Department": 7,
+        "Time": 937,
+        "Direct \nCost": 743,
+        "Overhead \nCost": 693,
+        "Departement Code": 6,
+        "Sales order": 305
+      },
+      "posting_date": {
+        "invalid_rows": 0,
+        "minimum": "2023-01-30",
+        "maximum": "2023-12-31",
+        "unique_dates": 150
+      },
+      "time": {
+        "missing_rows": 0,
+        "zero_rows": 3,
+        "negative_rows": 0,
+        "nonpositive_rows": 3,
+        "quantiles": {
+          "0": 0.0,
+          "0.01": 0.16,
+          "0.05": 0.5,
+          "0.25": 3.0,
+          "0.5": 12.0,
+          "0.75": 40.0,
+          "0.95": 160.0,
+          "0.99": 500.0,
+          "1": 10000.0
+        }
+      },
+      "quantity": {
+        "missing_rows": 0,
+        "zero_rows": 0,
+        "negative_rows": 0,
+        "nonpositive_rows": 0,
+        "quantiles": {
+          "0": 0.51,
+          "0.01": 1.0,
+          "0.05": 1.0,
+          "0.25": 1.0,
+          "0.5": 2.0,
+          "0.75": 5.0,
+          "0.95": 36.0,
+          "0.99": 175.94400000000095,
+          "1": 1500.0
+        }
+      },
+      "order_structure": {
+        "unique_orders": 3990,
+        "orders_with_multiple_items": 3,
+        "orders_with_multiple_quantities": 0,
+        "orders_with_multiple_departments": 3203,
+        "orders_with_multiple_posting_dates": 1676,
+        "orders_with_multiple_sales_orders": 418,
+        "rows_in_repeated_order_department_groups": 0,
+        "repeated_order_department_groups": 0
+      },
+      "valid_positive_time_and_quantity_rows": 11030
+    },
+    "production_timing.csv": {
+      "filename": "production_timing.csv",
+      "sha256": "43994b6724fac23895ccff63a76d69121f717e351e704e9dc698181815253252",
+      "bytes": 2310312,
+      "row_count": 33989,
+      "column_count": 8,
+      "columns": [
+        "Posting Date",
+        "Order No.",
+        "Work center Number",
+        "Department",
+        "Item",
+        "Time",
+        "Quantity",
+        "Sales order"
+      ],
+      "dtypes": {
+        "Posting Date": "object",
+        "Order No.": "object",
+        "Work center Number": "int64",
+        "Department": "object",
+        "Item": "object",
+        "Time": "float64",
+        "Quantity": "float64",
+        "Sales order": "object"
+      },
+      "missing_by_column": {
+        "Posting Date": 0,
+        "Order No.": 0,
+        "Work center Number": 0,
+        "Department": 0,
+        "Item": 0,
+        "Time": 0,
+        "Quantity": 0,
+        "Sales order": 0
+      },
+      "exact_duplicate_rows": 2330,
+      "unique_values_by_column": {
+        "Posting Date": 187,
+        "Order No.": 4668,
+        "Work center Number": 33,
+        "Department": 6,
+        "Item": 73,
+        "Time": 807,
+        "Quantity": 504,
+        "Sales order": 325
+      },
+      "posting_date": {
+        "invalid_rows": 0,
+        "minimum": "2023-01-01",
+        "maximum": "2023-12-31",
+        "unique_dates": 187
+      },
+      "time": {
+        "missing_rows": 0,
+        "zero_rows": 16704,
+        "negative_rows": 184,
+        "nonpositive_rows": 16888,
+        "quantiles": {
+          "0": -1200.0,
+          "0.01": 0.0,
+          "0.05": 0.0,
+          "0.25": 0.0,
+          "0.5": 0.08,
+          "0.75": 3.84,
+          "0.95": 60.0,
+          "0.99": 220.48000000001048,
+          "1": 10000.0
+        }
+      },
+      "quantity": {
+        "missing_rows": 0,
+        "zero_rows": 320,
+        "negative_rows": 16,
+        "nonpositive_rows": 336,
+        "quantiles": {
+          "0": -200.0,
+          "0.01": 0.506,
+          "0.05": 1.0,
+          "0.25": 1.0,
+          "0.5": 2.0,
+          "0.75": 5.11,
+          "0.95": 45.0,
+          "0.99": 220.0,
+          "1": 1500.0
+        }
+      },
+      "order_structure": {
+        "unique_orders": 4668,
+        "orders_with_multiple_items": 2888,
+        "orders_with_multiple_quantities": 2885,
+        "orders_with_multiple_departments": 3281,
+        "orders_with_multiple_posting_dates": 3159,
+        "orders_with_multiple_sales_orders": 2924,
+        "rows_in_repeated_order_department_groups": 28655,
+        "repeated_order_department_groups": 7095
+      },
+      "valid_positive_time_and_quantity_rows": 16816
+    }
+  },
+  "cross_file": {
+    "shared_unique_orders": 3980,
+    "actual_unique_business_key_rows": 11033,
+    "raw_unique_business_key_rows": 26275,
+    "exact_business_key_matches": 0,
+    "actual_rows_with_normalized_order_department_match": 4524,
+    "relationship_is_documented": false,
+    "safe_join_or_aggregation_available": false
+  },
+  "source_specific": {
+    "actual_file": {
+      "valid_unique_orders": 3990,
+      "department_counts": {
+        "Assembly": 3017,
+        "machine": 2734,
+        "Painting": 1977,
+        "Veneer": 1645,
+        "Upholstery": 984,
+        "Curtains": 533,
+        "Control&Packing": 140
+      },
+      "item_department_groups": 462,
+      "item_department_groups_with_at_least_100_rows": 27,
+      "direct_cost_time_correlation": 0.94488466570448,
+      "overhead_cost_time_correlation": 0.9576922416087505,
+      "has_workcenter_number": false,
+      "has_quantity_unit": false,
+      "has_time_unit": false,
+      "has_completion_status": false,
+      "has_start_end_timestamps": false,
+      "has_operation_id_or_sequence": false
+    },
+    "raw_file": {
+      "valid_positive_time_and_quantity_orders": 3809,
+      "orders_with_control_and_packing": 2118,
+      "orders_with_all_nonpositive_time": 840,
+      "orders_containing_exact_duplicate_rows": 1205,
+      "has_quantity_unit": false,
+      "has_time_unit": false,
+      "has_completion_status": false,
+      "has_start_end_timestamps": false,
+      "has_operation_id_or_sequence": false
+    }
+  },
+  "qualification": {
+    "dataset_type": "UNKNOWN",
+    "ml_training_contract": "NOT_QUALIFIED",
+    "model_usage": "NONE",
+    "hard_blockers": [
+      "Time is described as required time, but no evidence establishes whether it is an unknown realized duration or a pre-existing standard/planned value.",
+      "The Time unit and Quantity unit are not documented.",
+      "Posting Date is a transfer-posting date, not an order-received, start, end, or completion timestamp.",
+      "No completion status, operation identifier/sequence, or active-time measurement boundary is available.",
+      "The two files have no documented join or aggregation rule and contradict the stated one-item-per-order grain.",
+      "The originating factory and data-collection process are not identified independently of the uploader claim."
+    ]
+  }
+}

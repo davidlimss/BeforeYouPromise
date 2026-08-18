@@ -1,0 +1,264 @@
+{
+  "schema_version": "tremblet-safety-summary-v1",
+  "generated_at_utc": "2026-08-17T10:46:55.216211+00:00",
+  "phase": "PHASE_6B_1_SAFETY_ORIENTED_UNCERTAINTY_RECOVERY",
+  "dataset_doi": "10.5281/zenodo.8081180",
+  "source_archive": "data/raw/external/tremblet_makespan/zenodo_8081180/IJPR_lot-sizes_instance.zip",
+  "source_archive_sha256": "8f4ba86ec5c50c69c4897e247452d40fc106c726733be458bd50306e0a2244e0",
+  "target_name": "solver_found_plan_makespan",
+  "target_unit": "native_fjsp_time_unit",
+  "target_optimality_claim": "solver-found; global optimality is not asserted",
+  "global_random_seed": 42,
+  "point_model_status": "FROZEN_PHASE6B_TRAIN_ONLY",
+  "frozen_primary_model_hashes_before_start": {
+    "setup_mt10_lot_10_40": {
+      "model_sha256": "2bd25731f2352956b4f5e88438a3fdf9857c13f92b1537512da1984800543ca3",
+      "preprocessing_sha256": "1a49fff21a28a2d91331ea79265cdadc7fa681b2433634871c3d8c371d1fbcd2"
+    },
+    "setup_mt10_lot_1_5": {
+      "model_sha256": "674b26af24d021be03ef22f4773e84ca80622f242fe05973b55abd494a7ca2ff",
+      "preprocessing_sha256": "24e5beb0601cf9db55e8355f080643a46c84c5f29f40030387d08c63df29ca59"
+    },
+    "setup_mt10_lot_5_20": {
+      "model_sha256": "371837b29fb53423ae7152e77a703a7c0cd6630231d3d3afa3a2dff8dd440bc9",
+      "preprocessing_sha256": "c7cd43bb01ce9c1e91f816a68b8829e7f4a4bee86e8b7b9e9a0a3775c0336047"
+    },
+    "setup_mt20_lot_10_40": {
+      "model_sha256": "685e784d705d537cd67520f05f90105b9fb236dc7f29f90f5eff0f5cf9f3f2d1",
+      "preprocessing_sha256": "fed3f8779060dbc76bdf8d32fa445d2b85a102de4fcb917030dc59dafbc6a448"
+    },
+    "setup_mt20_lot_1_5": {
+      "model_sha256": "4b95ab5ddd72656848c28155e4d05d13d828f18022a1d54bc3c147867ca30c06",
+      "preprocessing_sha256": "d4d0d261267219ca8893db9ea4aa2cfd3ad9ba3e1da916276f44b6014c4b33ed"
+    },
+    "setup_mt20_lot_5_20": {
+      "model_sha256": "e9b8677834890bd0dc1405e63c0d9b628b7fd45b862c5d7929176b4c627f90d7",
+      "preprocessing_sha256": "b8bf3838e18c0b1cc14873f9297fb0c8db6e6b5850ee4a1dc6455082fbe4a3f1"
+    },
+    "setup_mt6_lot_10_40": {
+      "model_sha256": "5967ebe96d7e0bbabbadb820910439e99d8ead204976937fb4487e406b58c836",
+      "preprocessing_sha256": "b71c414edf3392bf6df07424495642d1fc23712864119b61ea3e26860040eb4d"
+    },
+    "setup_mt6_lot_1_5": {
+      "model_sha256": "3992a8b3eca38ce425c60d954bbde3f6b0ff13caf5fd454f59de9c257e9ec8e2",
+      "preprocessing_sha256": "652a758caf1ce987a9771b0ffdbe17d57ec87f31db9d28ba0fec7dea1c4c9515"
+    },
+    "setup_mt6_lot_5_20": {
+      "model_sha256": "2e5440dab17a9d93ae4f1b1c66911356b5c637d9224dd1cdf58e0c84b51d1152",
+      "preprocessing_sha256": "aeefb6140c43c24c41bca7bad79d7fd7c7e94afe1768cef8e10550991aedf3dd"
+    }
+  },
+  "frozen_phase6b_artifact_file_count": 88,
+  "frozen_phase6b_artifacts_unchanged": true,
+  "protected_phase6b_evaluation_file_count": 30,
+  "protected_phase6b_evaluation_files_unchanged": true,
+  "runtime_artifact_hashes_before": {
+    "best_model.joblib": "fdde3bf4e14b3bfd97bee3f7db5fcb481e5529ffdef3d26a7bcc2305fc76a21d",
+    "feature_schema.json": "7c8cc95cb98aaa63e8420d965d931b6ded2d97c551691749e60e619dc22b9631",
+    "inference_pipeline.joblib": "1fc3d82851766ff919ef9bf68e0ef2bd3022ef3335525138ac9ede53c3f27d3a",
+    "leakage_analysis.json": "e953dc94722b10c9910974245638949ceb34ca4b443a8208a2d5e0e53f1ee670",
+    "model_comparison.csv": "9ea32cae7f7fed1daca34206407ec174e8bac183973d318aa360a9682ec316c4",
+    "preprocessing.joblib": "a7cbaf023b1b104fbffde8fd9381c27ded9c3b7bb8b6bfa969b32e72727074ce",
+    "reproducibility_metadata.json": "b462930d7419dc24a94f8f597469fc112e09cc574e4cecd4d3b9a05df49c3259",
+    "uncertainty_calibration.json": "53945ba84fb577017de922aa76a84a90f1bbe0ed9f6c94d088868455f30dce8f"
+  },
+  "runtime_artifact_hashes_after": {
+    "best_model.joblib": "fdde3bf4e14b3bfd97bee3f7db5fcb481e5529ffdef3d26a7bcc2305fc76a21d",
+    "feature_schema.json": "7c8cc95cb98aaa63e8420d965d931b6ded2d97c551691749e60e619dc22b9631",
+    "inference_pipeline.joblib": "1fc3d82851766ff919ef9bf68e0ef2bd3022ef3335525138ac9ede53c3f27d3a",
+    "leakage_analysis.json": "e953dc94722b10c9910974245638949ceb34ca4b443a8208a2d5e0e53f1ee670",
+    "model_comparison.csv": "9ea32cae7f7fed1daca34206407ec174e8bac183973d318aa360a9682ec316c4",
+    "preprocessing.joblib": "a7cbaf023b1b104fbffde8fd9381c27ded9c3b7bb8b6bfa969b32e72727074ce",
+    "reproducibility_metadata.json": "b462930d7419dc24a94f8f597469fc112e09cc574e4cecd4d3b9a05df49c3259",
+    "uncertainty_calibration.json": "53945ba84fb577017de922aa76a84a90f1bbe0ed9f6c94d088868455f30dce8f"
+  },
+  "runtime_artifacts_unchanged": true,
+  "declared_methods": [
+    {
+      "method_id": "existing_symmetric_upper_90",
+      "score_type": "absolute_residual",
+      "nominal_coverage": 0.9,
+      "comparison_role": "Phase 6B upper-bound comparator"
+    },
+    {
+      "method_id": "one_sided_upper_90",
+      "score_type": "signed_underprediction_residual",
+      "nominal_coverage": 0.9,
+      "comparison_role": "one-sided efficiency comparator"
+    },
+    {
+      "method_id": "one_sided_upper_95",
+      "score_type": "signed_underprediction_residual",
+      "nominal_coverage": 0.95,
+      "comparison_role": "predeclared safety-oriented candidate"
+    }
+  ],
+  "selected_method_id": "one_sided_upper_95",
+  "selection_reason": "One-sided signed residuals align the bound with the asymmetric cost of underestimating capacity. The 95% level is selected over 90% to provide finite-sample margin above the predeclared 93% safety gate; calibration cross-fit diagnostics describe the width tradeoff but do not make this choice confirmatory.",
+  "method_comparison": {
+    "existing_symmetric_upper_90": {
+      "environment_count": 9,
+      "macro_mean_upper_coverage_rate": 0.9462962962962964,
+      "minimum_environment_upper_coverage_rate": 0.928,
+      "macro_mean_miss_rate": 0.0537037037037037,
+      "macro_mean_miss_magnitude_native_unit": 103.73061250746382,
+      "macro_mean_p95_miss_magnitude_native_unit": 281.12484219796625,
+      "macro_mean_normalized_upper_bound_width": 0.020268510660056586
+    },
+    "one_sided_upper_90": {
+      "environment_count": 9,
+      "macro_mean_upper_coverage_rate": 0.8995555555555556,
+      "minimum_environment_upper_coverage_rate": 0.898,
+      "macro_mean_miss_rate": 0.10044444444444443,
+      "macro_mean_miss_magnitude_native_unit": 107.16544230355288,
+      "macro_mean_p95_miss_magnitude_native_unit": 297.8582971792829,
+      "macro_mean_normalized_upper_bound_width": 0.01586472234398958
+    },
+    "one_sided_upper_95": {
+      "environment_count": 9,
+      "macro_mean_upper_coverage_rate": 0.9496296296296295,
+      "minimum_environment_upper_coverage_rate": 0.9466666666666667,
+      "macro_mean_miss_rate": 0.05037037037037037,
+      "macro_mean_miss_magnitude_native_unit": 99.79596534350098,
+      "macro_mean_p95_miss_magnitude_native_unit": 266.1974029814485,
+      "macro_mean_normalized_upper_bound_width": 0.020972220027273114
+    }
+  },
+  "calibration_protocol": {
+    "evidence_role": "CALIBRATION_CROSSFIT_DIAGNOSTIC_NOT_CONFIRMATORY",
+    "fold_count": 5,
+    "point_predictions": "frozen TRAIN-only model",
+    "method_diagnostic": "five-fold held-out cross-fit entirely inside CALIBRATION",
+    "stored_quantile": "selected method fitted on all CALIBRATION residuals",
+    "train_labels_accessed": false,
+    "old_final_test_features_accessed": false,
+    "old_final_test_labels_accessed": false,
+    "old_final_test_status": "EXPOSED_HISTORICAL_TEST",
+    "old_final_test_use": "NONE"
+  },
+  "conditional_diagnostics": {
+    "status": "DIAGNOSTIC_NOT_GUARANTEE",
+    "groups": [
+      "LOW_LOT_LOAD",
+      "MEDIUM_LOT_LOAD",
+      "HIGH_LOT_LOAD",
+      "EDGE_SUPPORT",
+      "NORMAL_SUPPORT"
+    ],
+    "threshold_source": "TRAIN features only",
+    "results_file": "evaluation/tremblet_safety_diagnostics.csv",
+    "selected_method_summary": [
+      {
+        "diagnostic_dimension": "lot_load",
+        "diagnostic_group": "HIGH_LOT_LOAD",
+        "environment_count": 9,
+        "total_rows": 4452,
+        "macro_mean_upper_coverage_rate": 0.9308943405153752,
+        "minimum_environment_group_upper_coverage_rate": 0.8958333333333334,
+        "macro_mean_miss_rate": 0.0691056594846248,
+        "macro_mean_normalized_upper_bound_width": 0.019583186592630447
+      },
+      {
+        "diagnostic_dimension": "lot_load",
+        "diagnostic_group": "LOW_LOT_LOAD",
+        "environment_count": 9,
+        "total_rows": 4460,
+        "macro_mean_upper_coverage_rate": 0.9640169799801998,
+        "minimum_environment_group_upper_coverage_rate": 0.943359375,
+        "macro_mean_miss_rate": 0.03598302001980008,
+        "macro_mean_normalized_upper_bound_width": 0.02263112372097327
+      },
+      {
+        "diagnostic_dimension": "lot_load",
+        "diagnostic_group": "MEDIUM_LOT_LOAD",
+        "environment_count": 9,
+        "total_rows": 4588,
+        "macro_mean_upper_coverage_rate": 0.9534873429837726,
+        "minimum_environment_group_upper_coverage_rate": 0.9368421052631579,
+        "macro_mean_miss_rate": 0.04651265701622751,
+        "macro_mean_normalized_upper_bound_width": 0.020953431741531754
+      },
+      {
+        "diagnostic_dimension": "support",
+        "diagnostic_group": "EDGE_SUPPORT",
+        "environment_count": 9,
+        "total_rows": 1979,
+        "macro_mean_upper_coverage_rate": 0.9131118362712092,
+        "minimum_environment_group_upper_coverage_rate": 0.8318181818181818,
+        "macro_mean_miss_rate": 0.08688816372879077,
+        "macro_mean_normalized_upper_bound_width": 0.02087548568712079
+      },
+      {
+        "diagnostic_dimension": "support",
+        "diagnostic_group": "NORMAL_SUPPORT",
+        "environment_count": 9,
+        "total_rows": 11521,
+        "macro_mean_upper_coverage_rate": 0.9558092965875288,
+        "minimum_environment_group_upper_coverage_rate": 0.9487785657998424,
+        "macro_mean_miss_rate": 0.04419070341247114,
+        "macro_mean_normalized_upper_bound_width": 0.02098817791526083
+      }
+    ]
+  },
+  "fresh_evidence": {
+    "status": "NO_FRESH_CONFIRMATORY_HOLDOUT_AVAILABLE",
+    "checked_at_utc": "2026-08-17T10:35:45.1507118Z",
+    "authoritative_sources_checked": [
+      {
+        "source": "Zenodo record API",
+        "url": "https://zenodo.org/api/records/8081180",
+        "record_id": 8081180,
+        "version_doi": "10.5281/zenodo.8081180",
+        "concept_doi": "10.5281/zenodo.8081179"
+      },
+      {
+        "source": "Zenodo official versions endpoint",
+        "url": "https://zenodo.org/api/records/8081180/versions",
+        "version_count": 1,
+        "version_record_ids": [
+          8081180
+        ],
+        "files": [
+          {
+            "name": "IJPR_lot-sizes_instance.zip",
+            "bytes": 26141932,
+            "md5": "25c15b893c5972cc386e6adb34e67ff6"
+          }
+        ]
+      },
+      {
+        "source": "peer-reviewed article data-availability statement",
+        "url": "https://doi.org/10.1080/00207543.2023.2245918",
+        "declared_data_url": "https://doi.org/10.5281/zenodo.8081180"
+      }
+    ],
+    "additional_official_release_found": false,
+    "authoritative_generation_possible": false,
+    "generation_blockers": [
+      "The official record exposes only the already-used CSV archive.",
+      "The archive does not contain the scheduling instance generator or complete routing, processing-time, and setup-time inputs.",
+      "The archive does not identify a reproducible CP Optimizer version, parameter set, random seed, per-sample solver status, best bound, or optimality gap.",
+      "Substituting OR-Tools or another solver would change label semantics and is forbidden."
+    ],
+    "fresh_test_file_created": false
+  },
+  "confirmatory_evaluation": null,
+  "safety_gate": {
+    "minimum_conservative_coverage_required": 0.93,
+    "selected_method_calibration_diagnostic_minimum_coverage": 0.9466666666666667,
+    "calibration_diagnostic_meets_numeric_threshold": true,
+    "fresh_blind_confirmatory_holdout_available": false,
+    "gate_pass": false,
+    "gate_pass_reason": "PASS requires a fresh blind confirmatory holdout with matching label semantics; calibration-only evidence cannot pass the gate."
+  },
+  "final_decision": "METHOD_PROMISING_BUT_NOT_CONFIRMATORY",
+  "authorization_status": "OFFLINE_BENCHMARK_ONLY",
+  "authorized_for_runtime_promise": false,
+  "runtime_integration_performed": false,
+  "results_file": "evaluation/tremblet_safety_calibration_results.csv",
+  "diagnostics_file": "evaluation/tremblet_safety_diagnostics.csv",
+  "safety_artifact_root": "artifacts/benchmarks/tremblet_safety",
+  "fresh_test_file_created": false,
+  "reproduction_command": ".\\.venv\\Scripts\\python.exe -m ai.training.tremblet_safety --seed 42",
+  "offline_only": true
+}

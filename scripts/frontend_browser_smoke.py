@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import os
 from pathlib import Path
+import shutil
 import subprocess
 import tempfile
 import time
@@ -16,6 +17,7 @@ from selenium.webdriver.common.by import By
 from selenium.webdriver.common.keys import Keys
 from selenium.webdriver.support import expected_conditions as expected
 from selenium.webdriver.support.ui import WebDriverWait
+from selenium.webdriver.support.ui import Select
 
 ROOT = Path(__file__).resolve().parents[1]
 URL = "http://127.0.0.1:8765"
@@ -35,9 +37,11 @@ def main() -> None:
     screenshots = qa_root / "screenshots"
     data_dir.mkdir()
     screenshots.mkdir()
+    model_artifact_dir = _authorized_test_artifact(qa_root)
     environment = {
         **os.environ,
         "BYP_DATA_DIR": str(data_dir),
+        "BYP_MODEL_ARTIFACT_DIR": str(model_artifact_dir),
     }
     server = subprocess.Popen(
         [
@@ -143,7 +147,6 @@ def _run_browser(browser: Path, screenshots: Path) -> dict[str, object]:
             "el.dispatchEvent(new Event('change',{bubbles:true}));"
         )
         driver.find_element(By.CSS_SELECTOR, "#advanced-details > summary").click()
-        driver.find_element(By.ID, "processing_time").send_keys("12")
         driver.find_element(By.CSS_SELECTOR, '#order-form button[type="submit"]').click()
 
         wait.until(
@@ -191,7 +194,6 @@ def _run_browser(browser: Path, screenshots: Path) -> dict[str, object]:
             wait,
             quantity="500",
             due_date="2026-08-21",
-            processing_time="12",
         )
         wait.until(
             expected.text_to_be_present_in_element(
@@ -209,6 +211,7 @@ def _run_browser(browser: Path, screenshots: Path) -> dict[str, object]:
             wait,
             quantity="480",
             due_date="2026-08-25",
+            workcenter="M2",
         )
         wait.until(
             expected.text_to_be_present_in_element(
@@ -224,9 +227,8 @@ def _run_browser(browser: Path, screenshots: Path) -> dict[str, object]:
         _submit_order(
             driver,
             wait,
-            quantity="500",
+            quantity="100000",
             due_date="2026-08-18",
-            processing_time="1000",
         )
         wait.until(
             expected.text_to_be_present_in_element(
@@ -250,7 +252,7 @@ def _run_browser(browser: Path, screenshots: Path) -> dict[str, object]:
         "overview_active_orders": "3",
         "inline_validation_fields": ["quantity", "requested_due_date"],
         "technical_collapsed": True,
-        "recommendation": "Use planned overtime",
+        "recommendation": "Split the delivery",
         "horizontal_overflow_mobile": False,
         "alternative_cards": 2,
         "technical_open_after_click": True,
@@ -287,7 +289,7 @@ def _submit_order(
     *,
     quantity: str,
     due_date: str,
-    processing_time: str | None = None,
+    workcenter: str | None = None,
 ) -> None:
     driver.find_element(By.ID, "quantity").send_keys(quantity)
     driver.execute_script(
@@ -295,15 +297,31 @@ def _submit_order(
         f"el.value='{due_date}';"
         "el.dispatchEvent(new Event('change',{bubbles:true}));"
     )
-    if processing_time is not None:
+    if workcenter is not None:
         driver.find_element(By.CSS_SELECTOR, "#advanced-details > summary").click()
-        driver.find_element(By.ID, "processing_time").send_keys(processing_time)
+        Select(driver.find_element(By.ID, "workcenter")).select_by_value(workcenter)
     driver.find_element(By.CSS_SELECTOR, '#order-form button[type="submit"]').click()
     wait.until(
         lambda browser: "Checking production..." not in browser.find_element(
             By.TAG_NAME, "body"
         ).text
     )
+
+
+def _authorized_test_artifact(qa_root: Path) -> Path:
+    source = ROOT / "ai" / "artifacts" / "processing_time_v1"
+    target = qa_root / "authorized-test-model"
+    shutil.copytree(source, target)
+    policy = {
+        "automatic_commitment_allowed": True,
+        "authorization_reason": "Authorized only for the browser smoke test.",
+    }
+    for filename in ("reproducibility_metadata.json", "uncertainty_calibration.json"):
+        path = target / filename
+        payload = json.loads(path.read_text(encoding="utf-8"))
+        payload["decision_policy"] = policy
+        path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+    return target
 
 
 if __name__ == "__main__":

@@ -18,8 +18,8 @@ EXCLUDED_COLUMNS: dict[str, str] = {
     "release_date": "Temporal split key; excluded to prevent time-position leakage.",
     "due_date": "Commercial commitment that may encode planning decisions rather than intrinsic duration.",
     "status": "Training eligibility field and constant for completed-job training rows.",
-    "setup_family": "Exact duplicate of product_family in the available demo history.",
-    "priority": "Constant in the available demo history and not informative.",
+    "setup_family": "Excluded from the baseline feature contract; duplication is audited per dataset.",
+    "priority": "Excluded from the baseline feature contract; variation is audited per dataset.",
 }
 
 
@@ -67,7 +67,10 @@ def analyze_leakage(frame: pd.DataFrame) -> LeakageAnalysis:
     notes = [
         "Only fields available before production starts are selected.",
         "Dates are retained for chronological splitting but excluded from model features.",
-        "The demo sample is too small to rule out proxy leakage or estimate generalization reliably.",
+        (
+            f"Leakage findings describe the supplied {len(frame)}-row training dataset; "
+            "they do not establish generalization to other populations."
+        ),
     ]
     return LeakageAnalysis(
         target=TARGET_COLUMN,
