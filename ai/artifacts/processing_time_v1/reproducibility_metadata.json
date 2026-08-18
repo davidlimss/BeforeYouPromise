@@ -1,5 +1,5 @@
 {
-  "run_generated_at_utc": "2026-08-17T05:08:28.844239+00:00",
+  "run_generated_at_utc": "2026-08-17T08:10:59.973763+00:00",
   "data_classification": "SIMULATED_DEMO",
   "dataset_path": "data/demo/historical_processing_times.csv",
   "dataset_sha256": "a2ae4cc7e0c239493a6cf50af3a0688b9db81625b040020d2ffa690e478c46c8",
@@ -40,6 +40,11 @@
   "selection_policy": "Evaluate all required candidates, then minimize holdout MAE; break ties by RMSE, then the documented simplicity order.",
   "selection_metric": "mae",
   "selected_model": "linear_regression",
+  "model_version": "linear_regression:a2ae4cc7e0c2",
+  "decision_policy": {
+    "automatic_commitment_allowed": false,
+    "authorization_reason": "This artifact is based on simulated sample history and is not authorized for automatic commitments."
+  },
   "selected_holdout_mae": 0.6578947368421044,
   "selected_holdout_rmse": 0.6948813645532045,
   "artifact_refit_policy": "Selected estimator and preprocessing are refit on all eligible rows after comparison.",
@@ -119,7 +124,7 @@
     "xgboost": {
       "installed": true,
       "included": false,
-      "reason": "Not justified for a 8-row demo dataset; complexity would not provide credible evidence."
+      "reason": "Not justified for a 8-row dataset; complexity would not provide credible evidence."
     },
     "catboost": {
       "installed": false,
@@ -135,12 +140,11 @@
     "scikit_learn": "1.7.2",
     "joblib": "1.5.2"
   },
-  "training_code_git_commit": "c77fa5da737bb9b421280d92a1a02a5a0949adc8",
-  "working_tree_dirty_at_start": false,
+  "training_code_git_commit": "253ab4deaa4f75d9b0f0c5ad3d0c1d9d5b8f92a1",
+  "working_tree_dirty_at_start": true,
   "limitations": [
-    "Only 8 simulated completed jobs are available.",
-    "The two-row holdout is used for model selection, so no untouched final test set remains.",
-    "Product family and workcenter are perfectly associated in the demo sample.",
-    "The refit artifact is a pipeline demonstration, not a production-approved model."
+    "Only 8 eligible completed jobs are available.",
+    "The 2-row holdout is used for model selection, so no untouched final test set remains.",
+    "This artifact is based on simulated sample history and is not authorized for automatic commitments."
   ]
 }

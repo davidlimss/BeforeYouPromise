@@ -229,7 +229,6 @@ function renderRequest() {
   const productOptions = optionsHtml(state.dataset.product_families, draft.product_family);
   const workcenterOptions = optionsHtml(state.dataset.workcenters, draft.workcenter);
   const hasAdvancedError = [
-    "processing_time",
     "order_id",
     "priority",
     "workcenter",
@@ -284,17 +283,6 @@ function renderRequest() {
                   <span class="material-symbols-outlined details-chevron" aria-hidden="true">expand_more</span>
                 </summary>
                 <div class="advanced-content">
-                  ${renderInputField({
-                    name: "processing_time",
-                    label: "Estimated Processing Hours",
-                    type: "number",
-                    value: draft.processing_time,
-                    min: "0.01",
-                    step: "any",
-                    inputmode: "decimal",
-                    disabled: state.analysisPending,
-                    hint: "Optional. Leave blank to use the prediction with its confidence check.",
-                  })}
                   ${renderSelectField({
                     name: "priority",
                     label: "Priority Level",
@@ -531,7 +519,6 @@ function readOrderForm(form) {
     product_family: String(data.get("product_family") ?? "").trim(),
     quantity: String(data.get("quantity") ?? "").trim(),
     requested_due_date: String(data.get("requested_due_date") ?? "").trim(),
-    processing_time: String(data.get("processing_time") ?? "").trim(),
     priority: String(data.get("priority") ?? "1"),
     workcenter: String(data.get("workcenter") ?? "").trim(),
     eligible_workcenters: data.getAll("eligible_workcenters").map(String),
@@ -552,12 +539,6 @@ function validateOrderDraft(draft) {
     errors.requested_due_date = "Choose today or a future date.";
   }
   if (!draft.workcenter) errors.workcenter = "Choose the preferred workcenter.";
-  if (
-    draft.processing_time &&
-    (!Number.isFinite(Number(draft.processing_time)) || Number(draft.processing_time) <= 0)
-  ) {
-    errors.processing_time = "Enter processing hours greater than zero, or leave this blank.";
-  }
   return errors;
 }
 
@@ -571,7 +552,6 @@ function orderPayload(draft) {
     eligible_workcenters: draft.eligible_workcenters,
     priority: Number(draft.priority),
   };
-  if (draft.processing_time) payload.processing_time = Number(draft.processing_time);
   if (draft.order_id) payload.order_id = draft.order_id;
   return payload;
 }
@@ -728,13 +708,18 @@ function renderTechnicalDetails(response, request) {
   const scheduleStatus = friendlyScheduleStatus(
     recommendation?.solver_status ?? response.technical?.solver_status,
   );
-  const source =
-    requested.processing_time_source === "SUPPLIED"
-      ? "Entered by the planner"
-      : "Conservative prediction";
+  const source = "Conservative prediction";
   const confidenceWindow = prediction
     ? `${formatNumber(prediction.lower_bound)}–${formatNumber(prediction.upper_bound)} hours`
     : "Not applicable";
+  const advisory = response.technical?.ai_advisory;
+  const advisoryUnit = friendlyCapacityUnit(advisory?.target_unit);
+  const capacityEstimate = advisory?.available
+    ? `${formatNumber(advisory.predicted_plan_makespan)} ${advisoryUnit}`
+    : advisory?.message ?? "Unavailable for this production environment";
+  const capacityUpper = advisory?.available
+    ? `${formatNumber(advisory.upper_plan_makespan_bound)} ${advisoryUnit}`
+    : "No estimate was fabricated";
   return `
     <details class="technical-details">
       <summary>
@@ -752,7 +737,13 @@ function renderTechnicalDetails(response, request) {
           ${technicalItem("Estimate confidence", confidenceText(confidence))}
           ${technicalItem("Likely time range", confidenceWindow)}
           ${technicalItem("Schedule check", scheduleStatus)}
-          ${technicalItem("Total analysis time", formatElapsed(response.technical?.total_runtime_ms))}
+          ${technicalItem("Capacity intelligence", capacityEstimate)}
+          ${technicalItem("Conservative plan estimate", capacityUpper)}
+          ${technicalItem("AI / schedule agreement", friendlyAiAgreement(advisory))}
+          ${technicalItem("Advisory use", friendlyAdvisoryAuthorization(advisory))}
+          ${technicalItem("AI advisory time", formatElapsed(advisory?.latency_ms))}
+          ${technicalItem("Solver time", formatElapsed(response.technical?.solver_runtime_ms))}
+          ${technicalItem("Full decision time", formatElapsed(response.technical?.full_decision_runtime_ms))}
           ${technicalItem("Options evaluated", formatNumber(response.technical?.evaluated_scenarios ?? 0))}
           ${technicalItem("Orders whose sequence changes", affected.length ? affected.join(", ") : "None")}
           ${technicalItem("Requested customer date", formatDate(request.requested_due_date))}
@@ -762,6 +753,27 @@ function renderTechnicalDetails(response, request) {
       </div>
     </details>
   `;
+}
+
+function friendlyCapacityUnit(unit) {
+  if (unit === "native_fjsp_time_unit") return "native plan units (not production hours)";
+  return unit ? "plan units" : "";
+}
+
+function friendlyAdvisoryAuthorization(advisory) {
+  if (advisory?.authorization_status === "OFFLINE_BENCHMARK_ONLY") {
+    return "Offline benchmark evidence only; it cannot approve a promise";
+  }
+  return advisory?.available ? "Advisory only; the verified schedule remains authoritative" : "Not applicable";
+}
+
+function friendlyAiAgreement(advisory) {
+  const agreement = String(advisory?.agreement_class ?? "AI_UNAVAILABLE");
+  if (agreement === "AI_BOUND_CONTAINS_SOLVER_RESULT") return "Advisory bound contains the verified result";
+  if (agreement === "AI_UNDER_ESTIMATES") return "Advisory estimate was lower than the verified result";
+  if (agreement === "AI_OVER_ESTIMATES") return "Advisory estimate was higher than the verified result";
+  if (agreement === "NOT_COMPARABLE") return "Not comparable without an authoritative unit mapping";
+  return "AI advisory unavailable; schedule check continued";
 }
 
 function technicalItem(label, value) {
@@ -854,7 +866,6 @@ function freshFormDraft() {
     product_family: state.dataset?.product_families?.[0] ?? "",
     quantity: "",
     requested_due_date: "",
-    processing_time: "",
     priority: "1",
     workcenter: state.dataset?.workcenters?.[0] ?? "",
     eligible_workcenters: [],

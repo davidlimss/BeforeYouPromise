@@ -173,3 +173,43 @@ def test_same_input_produces_the_same_schedule() -> None:
     assert first.schedule == second.schedule
     assert first.tardiness_hours == second.tardiness_hours
     assert first.overtime_hours == second.overtime_hours
+
+
+def test_decreasing_capacity_cannot_turn_an_infeasible_schedule_feasible() -> None:
+    jobs = (
+        _job("COMMITMENT-X", 8, date(2026, 8, 18)),
+        _job("REQUEST-Y", 8, date(2026, 8, 18), incoming=True),
+    )
+    optimizer = ProductionFeasibilityOptimizer(timeout_seconds=2, random_seed=42)
+
+    results = [
+        optimizer.solve(
+            jobs,
+            planning_date=PLANNING_DATE,
+            daily_capacity_hours=capacity,
+        )
+        for capacity in (8, 7, 6)
+    ]
+
+    assert [result.feasible for result in results] == [True, False, False]
+
+
+def test_adding_a_commitment_cannot_create_capacity() -> None:
+    incoming = _job("REQUEST-Z", 8, PLANNING_DATE, incoming=True)
+    existing = _job("COMMITMENT-W", 1, PLANNING_DATE)
+    optimizer = ProductionFeasibilityOptimizer(timeout_seconds=2, random_seed=42)
+
+    without_existing = optimizer.solve(
+        (incoming,),
+        planning_date=PLANNING_DATE,
+        daily_capacity_hours=8,
+    )
+    with_existing = optimizer.solve(
+        (existing, incoming),
+        planning_date=PLANNING_DATE,
+        daily_capacity_hours=8,
+    )
+
+    assert without_existing.feasible is True
+    assert with_existing.feasible is False
+    assert with_existing.tardiness_hours > without_existing.tardiness_hours

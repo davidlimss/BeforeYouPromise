@@ -8,12 +8,12 @@ release, resource-capacity, setup-transition, and due-date constraints. The inco
 date is elastic only so an unsuccessful request can return its earliest protected completion and
 quantified tardiness; it is feasible only when that tardiness is zero.
 
-If `processing_time` is omitted, inference runs once per eligible workcenter. The integer scheduling
-duration is `ceil(prediction interval upper bound)`, never the point estimate. A technically
-feasible result selected from a `LOW`-confidence prediction remains visible, but the API returns
-`DONT_PROMISE_THIS_DATE` and requires manual review. The same block applies to the currently
-persisted `SIMULATED_DEMO` artifact even for `MEDIUM` confidence. A supplied duration remains
-available as an explicit deterministic override.
+Inference always runs once per eligible workcenter. The integer scheduling duration is
+`ceil(prediction interval upper bound)`, never the point estimate. A technically feasible result
+selected from a `LOW`-confidence prediction remains visible, but the API returns `LOW_CONFIDENCE`
+and requires manual review. Artifact authorization is read from generic model and calibration
+metadata; absent or denied authorization fails closed. The request contract rejects manual
+processing-duration overrides, so every decision follows the same prediction pipeline.
 
 ## Sets and parameters
 

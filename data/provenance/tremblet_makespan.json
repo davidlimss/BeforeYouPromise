@@ -1,0 +1,360 @@
+{
+  "provenance_schema_version": "external-dataset-provenance-v1",
+  "dataset_id": "tremblet_makespan_zenodo_8081180",
+  "dataset_classification": "PEER_REVIEWED_PUBLIC_BENCHMARK",
+  "qualification": "QUALIFIED_WITH_SCOPE_LIMITATION",
+  "source_record": {
+    "title": "Instances for makespan estimation",
+    "doi": "10.5281/zenodo.8081180",
+    "url": "https://zenodo.org/records/8081180",
+    "creator": "Tremblet David",
+    "publication_date": "2023-06-26",
+    "license": "CC-BY-4.0"
+  },
+  "linked_paper": {
+    "title": "Makespan estimation in a flexible job-shop scheduling environment using machine learning",
+    "authors": [
+      "David Tremblet",
+      "Simon Thevenin",
+      "Alexandre Dolgui"
+    ],
+    "journal": "International Journal of Production Research",
+    "year": 2024,
+    "volume": 62,
+    "issue": 10,
+    "pages": "3654-3670",
+    "doi": "10.1080/00207543.2023.2245918",
+    "publisher_url": "https://www.tandfonline.com/doi/full/10.1080/00207543.2023.2245918",
+    "relationship_evidence": "The publisher data-availability statement links Zenodo DOI 10.5281/zenodo.8081180."
+  },
+  "downloaded_files": [
+    {
+      "path": "data/raw/external/tremblet_makespan/zenodo_8081180/IJPR_lot-sizes_instance.zip",
+      "source_url": "https://zenodo.org/api/records/8081180/files/IJPR_lot-sizes_instance.zip/content",
+      "downloaded_at_utc": "2026-08-17T09:33:04.679634+00:00",
+      "bytes": 26141932,
+      "sha256": "8f4ba86ec5c50c69c4897e247452d40fc106c726733be458bd50306e0a2244e0",
+      "md5": "25c15b893c5972cc386e6adb34e67ff6",
+      "zenodo_md5_match": true
+    },
+    {
+      "path": "data/raw/external/tremblet_makespan/zenodo_8081180/zenodo_record_8081180.json",
+      "source_url": "https://zenodo.org/api/records/8081180",
+      "downloaded_at_utc": "2026-08-17T09:31:53.444066+00:00",
+      "bytes": 4539,
+      "sha256": "6766ce7e52215e455df23efe84d46d0d4bd1495111c0755c646c3e4b5a8cdb4a"
+    }
+  ],
+  "archive_members": [
+    {
+      "filename": "IJPR_(10_40)_mt10.csv",
+      "bytes": 1928928,
+      "sha256": "272273b120e087e651fbce11a618b34841c451d6d324a8684927b322c033fe3d",
+      "rows": 10001,
+      "features": 10,
+      "benchmark_instance": "mt10",
+      "lot_size_support": [
+        10,
+        40
+      ],
+      "setup_regime": "with_sequence_dependent_setup",
+      "archive_role": "paper_aligned_primary_benchmark"
+    },
+    {
+      "filename": "IJPR_(10_40)_mt20.csv",
+      "bytes": 3767694,
+      "sha256": "271af76c9afa363cbb886893e65cd4a079b69e617add608298385d2573115221",
+      "rows": 10001,
+      "features": 20,
+      "benchmark_instance": "mt20",
+      "lot_size_support": [
+        10,
+        40
+      ],
+      "setup_regime": "with_sequence_dependent_setup",
+      "archive_role": "paper_aligned_primary_benchmark"
+    },
+    {
+      "filename": "IJPR_(10_40)_mt6.csv",
+      "bytes": 893486,
+      "sha256": "8c56c8f4317c1a05a41b1b2d32132151235f3b7c135d0e0bd549969f6da17b02",
+      "rows": 10000,
+      "features": 6,
+      "benchmark_instance": "mt6",
+      "lot_size_support": [
+        10,
+        40
+      ],
+      "setup_regime": "with_sequence_dependent_setup",
+      "archive_role": "paper_aligned_primary_benchmark"
+    },
+    {
+      "filename": "IJPR_(1_5)_mt10.csv",
+      "bytes": 1912433,
+      "sha256": "d7c28f91de1948983d7dfe398dee73ffe85c85910271e86cb74c7bcfeae7d280",
+      "rows": 10001,
+      "features": 10,
+      "benchmark_instance": "mt10",
+      "lot_size_support": [
+        1,
+        5
+      ],
+      "setup_regime": "with_sequence_dependent_setup",
+      "archive_role": "paper_aligned_primary_benchmark"
+    },
+    {
+      "filename": "IJPR_(1_5)_mt20.csv",
+      "bytes": 3754776,
+      "sha256": "511983ed1622e30332ea207720bf2fadc758d1ee55a29d4fb4f8145393bfefd2",
+      "rows": 10001,
+      "features": 20,
+      "benchmark_instance": "mt20",
+      "lot_size_support": [
+        1,
+        5
+      ],
+      "setup_regime": "with_sequence_dependent_setup",
+      "archive_role": "paper_aligned_primary_benchmark"
+    },
+    {
+      "filename": "IJPR_(1_5)_mt6.csv",
+      "bytes": 824057,
+      "sha256": "3ad09d43339f93bf328e143199d5881e2b39a9399d035f27f9f9ba648c3ba196",
+      "rows": 10000,
+      "features": 6,
+      "benchmark_instance": "mt6",
+      "lot_size_support": [
+        1,
+        5
+      ],
+      "setup_regime": "with_sequence_dependent_setup",
+      "archive_role": "paper_aligned_primary_benchmark"
+    },
+    {
+      "filename": "IJPR_(5_20)_mt10.csv",
+      "bytes": 1928282,
+      "sha256": "133d61947c461d2299ec07cb98d488854c070d0536d5d862a9d758f68a4869ed",
+      "rows": 10001,
+      "features": 10,
+      "benchmark_instance": "mt10",
+      "lot_size_support": [
+        5,
+        20
+      ],
+      "setup_regime": "with_sequence_dependent_setup",
+      "archive_role": "paper_aligned_primary_benchmark"
+    },
+    {
+      "filename": "IJPR_(5_20)_mt20.csv",
+      "bytes": 3769190,
+      "sha256": "bbe540a8cb0a41381020de83e6fc547344d860da54d345c43b0a7bf4e2614bda",
+      "rows": 10001,
+      "features": 20,
+      "benchmark_instance": "mt20",
+      "lot_size_support": [
+        5,
+        20
+      ],
+      "setup_regime": "with_sequence_dependent_setup",
+      "archive_role": "paper_aligned_primary_benchmark"
+    },
+    {
+      "filename": "IJPR_(5_20)_mt6.csv",
+      "bytes": 867893,
+      "sha256": "124713801d6bdb10fa53f0f831ada2528b21d2dda0ea204a541888b36f820bc4",
+      "rows": 10000,
+      "features": 6,
+      "benchmark_instance": "mt6",
+      "lot_size_support": [
+        5,
+        20
+      ],
+      "setup_regime": "with_sequence_dependent_setup",
+      "archive_role": "paper_aligned_primary_benchmark"
+    },
+    {
+      "filename": "IJPR_setupless_(1_5)_mk1.csv",
+      "bytes": 1901857,
+      "sha256": "3530bd43f63247cb5881b39f09340290ccd89be43ce48cd231fdc06bf48a6b2f",
+      "rows": 10001,
+      "features": 10,
+      "benchmark_instance": "mk1",
+      "lot_size_support": [
+        1,
+        5
+      ],
+      "setup_regime": "without_sequence_dependent_setup",
+      "archive_role": "supplementary_robustness_benchmark"
+    },
+    {
+      "filename": "IJPR_setupless_(1_5)_mk10.csv",
+      "bytes": 3734505,
+      "sha256": "2978be4c8139f0d153c15fa989e08f5814235613edd1598d3058fbcc8ddcc041",
+      "rows": 10001,
+      "features": 20,
+      "benchmark_instance": "mk10",
+      "lot_size_support": [
+        1,
+        5
+      ],
+      "setup_regime": "without_sequence_dependent_setup",
+      "archive_role": "supplementary_robustness_benchmark"
+    },
+    {
+      "filename": "IJPR_setupless_(1_5)_mk2.csv",
+      "bytes": 1893535,
+      "sha256": "136c9650d2014c3dacea001640cbbf4246848703a73fded2fbffc1c60a088163",
+      "rows": 10001,
+      "features": 10,
+      "benchmark_instance": "mk2",
+      "lot_size_support": [
+        1,
+        5
+      ],
+      "setup_regime": "without_sequence_dependent_setup",
+      "archive_role": "supplementary_robustness_benchmark"
+    },
+    {
+      "filename": "IJPR_setupless_(1_5)_mk3.csv",
+      "bytes": 2818426,
+      "sha256": "add544030d8c17ab5389839f9de41d26cea717c0df24bb0dde92ff2a65273d6d",
+      "rows": 10001,
+      "features": 15,
+      "benchmark_instance": "mk3",
+      "lot_size_support": [
+        1,
+        5
+      ],
+      "setup_regime": "without_sequence_dependent_setup",
+      "archive_role": "supplementary_robustness_benchmark"
+    },
+    {
+      "filename": "IJPR_setupless_(1_5)_mk4.csv",
+      "bytes": 2818496,
+      "sha256": "272b9230490f85038a09f47545b6daf40b5783a8ad8f7804064ebdf992e53fb0",
+      "rows": 10001,
+      "features": 15,
+      "benchmark_instance": "mk4",
+      "lot_size_support": [
+        1,
+        5
+      ],
+      "setup_regime": "without_sequence_dependent_setup",
+      "archive_role": "supplementary_robustness_benchmark"
+    },
+    {
+      "filename": "IJPR_setupless_(1_5)_mk5.csv",
+      "bytes": 2818426,
+      "sha256": "5c6cb15f35c5f5ac2c12726711425acdd0910436a7a0d2c978f9bb070b185835",
+      "rows": 10001,
+      "features": 15,
+      "benchmark_instance": "mk5",
+      "lot_size_support": [
+        1,
+        5
+      ],
+      "setup_regime": "without_sequence_dependent_setup",
+      "archive_role": "supplementary_robustness_benchmark"
+    },
+    {
+      "filename": "IJPR_setupless_(1_5)_mk6.csv",
+      "bytes": 1902236,
+      "sha256": "0a71b30f89ee2beb0a3152eb7f3f94e7eac347121a06bedd34aaf8ba263be095",
+      "rows": 10001,
+      "features": 10,
+      "benchmark_instance": "mk6",
+      "lot_size_support": [
+        1,
+        5
+      ],
+      "setup_regime": "without_sequence_dependent_setup",
+      "archive_role": "supplementary_robustness_benchmark"
+    },
+    {
+      "filename": "IJPR_setupless_(1_5)_mk7.csv",
+      "bytes": 3735097,
+      "sha256": "cbfc7d60e959b7c0b5d680bab978023691ca7bb99736edca810b4247fad922a3",
+      "rows": 10001,
+      "features": 20,
+      "benchmark_instance": "mk7",
+      "lot_size_support": [
+        1,
+        5
+      ],
+      "setup_regime": "without_sequence_dependent_setup",
+      "archive_role": "supplementary_robustness_benchmark"
+    },
+    {
+      "filename": "IJPR_setupless_(1_5)_mk8.csv",
+      "bytes": 3744205,
+      "sha256": "c75e4aa6b7ca230ee8478557a0a76c29b1afc7718eb6829872285682f5342771",
+      "rows": 10001,
+      "features": 20,
+      "benchmark_instance": "mk8",
+      "lot_size_support": [
+        1,
+        5
+      ],
+      "setup_regime": "without_sequence_dependent_setup",
+      "archive_role": "supplementary_robustness_benchmark"
+    },
+    {
+      "filename": "IJPR_setupless_(1_5)_mk9.csv",
+      "bytes": 3737205,
+      "sha256": "72da1a8669fbd7e8d065ac3d3bb6b348e634a68c961e03c7ceea715a733be859",
+      "rows": 10001,
+      "features": 20,
+      "benchmark_instance": "mk9",
+      "lot_size_support": [
+        1,
+        5
+      ],
+      "setup_regime": "without_sequence_dependent_setup",
+      "archive_role": "supplementary_robustness_benchmark"
+    },
+    {
+      "filename": "IJPR_setupless_(1_5)_mt10.csv",
+      "bytes": 1912231,
+      "sha256": "1bbbce2f0c6f760a3ec3c730099e71783bc14a64a46d888597adccc41d91a7d2",
+      "rows": 10001,
+      "features": 10,
+      "benchmark_instance": "mt10",
+      "lot_size_support": [
+        1,
+        5
+      ],
+      "setup_regime": "without_sequence_dependent_setup",
+      "archive_role": "supplementary_robustness_benchmark"
+    },
+    {
+      "filename": "IJPR_setupless_(1_5)_mt20.csv",
+      "bytes": 3745075,
+      "sha256": "232cffc9c778b4eb5892a95e8568c0feed2dfe0993afcdd60a1db319c4639fc9",
+      "rows": 10001,
+      "features": 20,
+      "benchmark_instance": "mt20",
+      "lot_size_support": [
+        1,
+        5
+      ],
+      "setup_regime": "without_sequence_dependent_setup",
+      "archive_role": "supplementary_robustness_benchmark"
+    },
+    {
+      "filename": "IJPR_setupless_(1_5)_mt6.csv",
+      "bytes": 1169416,
+      "sha256": "659de57685eb4f76f49abc77f8eac2f625ad6528b8f8ac448dfc9333effa3644",
+      "rows": 10001,
+      "features": 6,
+      "benchmark_instance": "mt6",
+      "lot_size_support": [
+        1,
+        5
+      ],
+      "setup_regime": "without_sequence_dependent_setup",
+      "archive_role": "supplementary_robustness_benchmark"
+    }
+  ],
+  "qualification_profile": "data/external/tremblet_makespan/qualification_profile.json",
+  "raw_files_modified": false
+}

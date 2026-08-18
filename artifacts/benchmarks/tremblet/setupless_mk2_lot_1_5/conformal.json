@@ -1,0 +1,66 @@
+{
+  "schema_version": "tremblet-split-conformal-v1",
+  "environment_id": "setupless_mk2_lot_1_5",
+  "dataset_doi": "10.5281/zenodo.8081180",
+  "target_name": "solver_found_plan_makespan",
+  "target_unit": "native_fjsp_time_unit",
+  "authorization_status": "OFFLINE_BENCHMARK_ONLY",
+  "calibration_sample_id_sha256": "b7fc9d5c3591250ca01309d231ae06b904e2f920bc23b3bcd69b47e69d1401f9",
+  "method": "split_conformal_absolute_residual_symmetric",
+  "lower_bound_policy": "truncate_at_zero_native_time_units",
+  "calibration_rows": 1500,
+  "absolute_residual_quantiles": {
+    "0": 0.0007246272990641955,
+    "0.25": 0.4913699670498062,
+    "0.5": 1.0979720624338896,
+    "0.75": 1.801906638948278,
+    "0.9": 2.591521752575725,
+    "0.95": 3.1432441242786684,
+    "0.99": 3.9726897207568244,
+    "1": 5.124730876727099
+  },
+  "levels": {
+    "80": {
+      "nominal_coverage": 0.8,
+      "finite_sample_rank": 1201,
+      "radius": 1.9686424556066555
+    },
+    "90": {
+      "nominal_coverage": 0.9,
+      "finite_sample_rank": 1351,
+      "radius": 2.607235297838969
+    },
+    "95": {
+      "nominal_coverage": 0.95,
+      "finite_sample_rank": 1426,
+      "radius": 3.1490767000550193
+    }
+  },
+  "final_test_interval_results": {
+    "80": {
+      "nominal_coverage": 0.8,
+      "empirical_coverage": 0.7974683544303798,
+      "conservative_coverage_rate": 0.9013990672884743,
+      "average_interval_width": 3.9372849112133106,
+      "median_interval_width": 3.937284911213311,
+      "normalized_interval_width": 0.045551600522053176
+    },
+    "90": {
+      "nominal_coverage": 0.9,
+      "empirical_coverage": 0.916055962691539,
+      "conservative_coverage_rate": 0.9566955363091273,
+      "average_interval_width": 5.214470595677938,
+      "median_interval_width": 5.214470595677938,
+      "normalized_interval_width": 0.06032773519433162
+    },
+    "95": {
+      "nominal_coverage": 0.95,
+      "empirical_coverage": 0.9680213191205863,
+      "conservative_coverage_rate": 0.9860093271152565,
+      "average_interval_width": 6.2981534001100385,
+      "median_interval_width": 6.2981534001100385,
+      "normalized_interval_width": 0.07286517846126998
+    }
+  },
+  "coverage_claim_boundary": "Coverage is empirical for solver-found makespan labels within this fixed benchmark environment; it is not coverage of unknown global optima or factory outcomes."
+}

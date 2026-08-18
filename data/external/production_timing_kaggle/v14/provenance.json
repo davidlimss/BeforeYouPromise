@@ -1,0 +1,59 @@
+{
+  "provenance_schema_version": "dataset-provenance-v1",
+  "dataset_name": "Production timing",
+  "dataset_ref": "engamohammed/production-timing",
+  "dataset_version": 14,
+  "source_url": "https://www.kaggle.com/datasets/engamohammed/production-timing",
+  "metadata_url": "https://www.kaggle.com/api/v1/datasets/view/engamohammed/production-timing",
+  "download_url": "https://www.kaggle.com/api/v1/datasets/download/engamohammed/production-timing",
+  "source_organization_or_authors": {
+    "kaggle_uploader": "Abdelrahman Elsaraf",
+    "kaggle_owner_ref": "engamohammed",
+    "originating_factory": null,
+    "originating_factory_status": "NOT_IDENTIFIED"
+  },
+  "license": {
+    "name": "CC0: Public Domain",
+    "reported_by": "Kaggle dataset metadata",
+    "redistribution_note": "The source metadata labels the dataset CC0; retain source attribution and this provenance record for auditability."
+  },
+  "downloaded_at_utc": "2026-08-17T09:17:37.2201577Z",
+  "source_last_updated_utc": "2024-04-27T06:52:12.03Z",
+  "original_filename": "production-timing-v14.zip",
+  "original_archive": {
+    "relative_path": "original/production-timing-v14.zip",
+    "bytes": 300012,
+    "sha256": "faca129aee76f76afef509d1fe48282f403f6c471f127ca1c472543adf30fa22",
+    "zip_integrity": "PASS"
+  },
+  "captured_source_metadata": {
+    "relative_path": "original/kaggle-metadata-v14.json",
+    "bytes": 8819,
+    "sha256": "ac100d2dfc8965edb633e1dad2c1fd20cc1c3ab287380ea56c6a196b72144567"
+  },
+  "embedded_files": [
+    {
+      "original_filename": "data actual time work 2023.csv",
+      "bytes": 1033011,
+      "sha256": "50dd297765bc26c22fcabb4504bf6547fa8e0b6ad255c55e2c703c6960fa9a51",
+      "row_count": 11033,
+      "column_count": 10
+    },
+    {
+      "original_filename": "production_timing.csv",
+      "bytes": 2310312,
+      "sha256": "43994b6724fac23895ccff63a76d69121f717e351e704e9dc698181815253252",
+      "row_count": 33989,
+      "column_count": 8
+    }
+  ],
+  "source_description": "The Kaggle uploader describes furniture production transfers between departments and labels Time as required time. The uploader also calls the data actual production time, but does not identify the factory or document the measurement process or units.",
+  "dataset_type": "UNKNOWN",
+  "dataset_type_reason": "The source is publicly downloadable and claims actual factory data, but the originating organization, collection method, target measurement, and independent authenticity evidence are absent. Public hosting alone does not establish REAL or PUBLIC_BENCHMARK status.",
+  "intended_usage": null,
+  "model_usage": "NONE_NOT_QUALIFIED",
+  "qualification_status": "NOT_QUALIFIED_FOR_ML_TRAINING",
+  "qualification_report": "../../../../docs/PHASE6A_PUBLIC_DATASET_QUALIFICATION.md",
+  "qualification_profile": "qualification_profile.json",
+  "immutability_policy": "Files under original/ are retained byte-for-byte. No cleaned or aggregated table has been created because the source semantics do not yet justify a transformation."
+}

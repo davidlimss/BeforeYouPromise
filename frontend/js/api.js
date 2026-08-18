@@ -7,7 +7,6 @@ const FIELD_LABELS = Object.freeze({
   requested_due_date: "Customer requested date",
   workcenter: "Preferred workcenter",
   eligible_workcenters: "Approved alternate workcenters",
-  processing_time: "Estimated processing hours",
   order_id: "Customer order reference",
   priority: "Priority level",
   dataset_id: "Production spreadsheet",

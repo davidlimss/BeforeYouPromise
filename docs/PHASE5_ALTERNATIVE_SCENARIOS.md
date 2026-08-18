@@ -7,9 +7,10 @@ capacity-feasible. Existing jobs keep hard release, setup, resource-capacity, an
 constraints in every candidate. A candidate without a protected existing-job schedule is never
 ranked.
 
-If the requested schedule is capacity-feasible but its ML evidence is simulated or `LOW`
-confidence, the response is `LOW_CONFIDENCE`; operational changes are not searched because changing
-the schedule cannot repair weak prediction evidence.
+If the requested schedule is capacity-feasible but its ML evidence has `LOW` confidence or its
+artifacts are not authorized for automatic commitments, the response is `LOW_CONFIDENCE`;
+operational changes are not searched because changing the schedule cannot repair weak prediction
+evidence.
 
 Every candidate changes one lever at a time. Phase 5 does not search combinations such as overtime
 plus a later deadline.
@@ -29,15 +30,13 @@ Phase 4 extended-shift and non-preemption assumptions.
 
 ### Partial delivery
 
-Configured fractions are tested in descending order; defaults are 75%, 50%, and 25%. Search stops
-at the highest feasible fraction because every smaller fraction is dominated by the higher on-time
-quantity under the ranking policy. The first portion becomes a hard commitment on the requested
-date. The remainder is then scheduled at its earliest protected completion. Both delivery
-quantities and timestamps are returned.
+Configured fractions are tested in descending order; defaults are 75%, 50%, and 25%. Every
+configured fraction is evaluated before ranking. The first portion becomes a hard commitment on
+the requested date. The remainder is then scheduled at its earliest protected completion. Both
+delivery quantities and timestamps are returned.
 
-For a supplied processing duration, each part receives its proportional duration rounded upward.
-For an ML duration, each part is predicted separately and scheduled using its own interval upper
-bound. This avoids assuming linear duration scaling from the full order.
+Each part is predicted separately and scheduled using its own interval upper bound. This avoids
+assuming linear duration scaling from the full order and preserves the no-bypass inference policy.
 
 ### Resource reassignment
 
@@ -109,4 +108,5 @@ scenario-generation runtime.
   calendar or capacity; the current engine still applies the configured uniform weekday capacity.
 - Cost parameters are caller-supplied proxies; no ERP costing data exists in the repository.
 - Search budgets are bounded and do not prove that no feasible scenario exists outside them.
-- The simulated ML artifact cannot authorize a promise even when its scenario is capacity-feasible.
+- The bundled sample ML artifact has explicit deny authorization and therefore cannot authorize a
+  promise even when its scenario is capacity-feasible.

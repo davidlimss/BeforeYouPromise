@@ -53,6 +53,12 @@ class ComparisonConfig:
     temporal_test_fraction: float = 0.25
     minimum_training_rows: int = 4
     minimum_holdout_rows: int = 2
+    data_classification: str = "UNCLASSIFIED"
+    automatic_commitment_allowed: bool = False
+    authorization_reason: str = (
+        "The model artifact has not been explicitly approved for automatic commitments."
+    )
+    dataset_notes: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -317,7 +323,7 @@ def _reproducibility_metadata(
             "installed": installed,
             "included": False,
             "reason": (
-                f"Not justified for a {len(history)}-row demo dataset; complexity would not provide credible evidence."
+                f"Not justified for a {len(history)}-row dataset; complexity would not provide credible evidence."
                 if installed
                 else "Dependency is not installed, and the dataset is too small to justify adding it."
             ),
@@ -325,7 +331,7 @@ def _reproducibility_metadata(
 
     return {
         "run_generated_at_utc": datetime.now(timezone.utc).isoformat(),
-        "data_classification": "SIMULATED_DEMO",
+        "data_classification": config.data_classification,
         "dataset_path": dataset_path.as_posix(),
         "dataset_sha256": sha256(dataset_path.read_bytes()).hexdigest(),
         "eligible_completed_rows": len(history),
@@ -342,6 +348,13 @@ def _reproducibility_metadata(
         ),
         "selection_metric": "mae",
         "selected_model": selected_model,
+        "model_version": (
+            f"{selected_model}:{sha256(dataset_path.read_bytes()).hexdigest()[:12]}"
+        ),
+        "decision_policy": {
+            "automatic_commitment_allowed": config.automatic_commitment_allowed,
+            "authorization_reason": config.authorization_reason,
+        },
         "selected_holdout_mae": raw_metrics[selected_model][0],
         "selected_holdout_rmse": raw_metrics[selected_model][1],
         "artifact_refit_policy": "Selected estimator and preprocessing are refit on all eligible rows after comparison.",
@@ -360,10 +373,17 @@ def _reproducibility_metadata(
         "training_code_git_commit": training_code_git_commit,
         "working_tree_dirty_at_start": working_tree_dirty_at_start,
         "limitations": [
-            f"Only {len(history)} simulated completed jobs are available.",
-            "The two-row holdout is used for model selection, so no untouched final test set remains.",
-            "Product family and workcenter are perfectly associated in the demo sample.",
-            "The refit artifact is a pipeline demonstration, not a production-approved model.",
+            f"Only {len(history)} eligible completed jobs are available.",
+            (
+                f"The {len(split.holdout_indices)}-row holdout is used for model selection, "
+                "so no untouched final test set remains."
+            ),
+            *config.dataset_notes,
+            *(
+                []
+                if config.automatic_commitment_allowed
+                else [config.authorization_reason]
+            ),
         ],
     }
 

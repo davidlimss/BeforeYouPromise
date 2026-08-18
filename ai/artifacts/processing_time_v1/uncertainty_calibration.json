@@ -1,12 +1,12 @@
 {
   "schema_version": "processing-time-uncertainty-v1",
-  "generated_at_utc": "2026-08-17T05:23:54.311616+00:00",
+  "generated_at_utc": "2026-08-17T08:11:03.180119+00:00",
   "method": "leave_one_out_absolute_residual_interval",
   "nominal_coverage": 0.8,
-  "coverage_statement": "Empirical finite-sample interval only. Formal marginal coverage is not claimed because the same eight-row demo history influenced Phase 2 model selection.",
+  "coverage_statement": "Empirical finite-sample interval only. Formal marginal coverage is not claimed because model selection and uncertainty calibration use overlapping history.",
   "selected_model": "linear_regression",
   "dataset_sha256": "a2ae4cc7e0c239493a6cf50af3a0688b9db81625b040020d2ffa690e478c46c8",
-  "phase2_metadata_sha256": "0a644ba28ad44017d1aeff6595d142f679854a761bf1ce5d19c370f1e8c6d084",
+  "phase2_metadata_sha256": "b462930d7419dc24a94f8f597469fc112e09cc574e4cecd4d3b9a05df49c3259",
   "calibration_rows": 8,
   "finite_sample_rank": 8,
   "global_interval_radius": 0.7804878048780495,
@@ -157,12 +157,16 @@
     "high_confidence_minimum_comparable_rows": 10,
     "low_confidence_fallback": "Require manual review and expose the interval upper bound as the conservative processing-time fallback."
   },
-  "training_code_git_commit": "c6d14e5a29442f6ac02564643a1a3bf63ac55c7a",
-  "working_tree_dirty_at_start": false,
+  "decision_policy": {
+    "automatic_commitment_allowed": false,
+    "authorization_reason": "This calibration is based on simulated sample history and is not authorized for automatic commitments."
+  },
+  "training_code_git_commit": "253ab4deaa4f75d9b0f0c5ad3d0c1d9d5b8f92a1",
+  "working_tree_dirty_at_start": true,
   "limitations": [
-    "Calibration contains only eight simulated jobs.",
+    "Calibration contains 8 eligible jobs.",
     "Leave-one-out residual intervals do not model heteroscedasticity reliably at this sample size.",
     "Categorical comparability requires an exact product-family/workcenter pair.",
-    "No automatic operational decision is authorized by this demo calibration."
+    "This calibration is based on simulated sample history and is not authorized for automatic commitments."
   ]
 }

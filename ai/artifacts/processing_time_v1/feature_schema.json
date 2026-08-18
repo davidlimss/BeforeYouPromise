@@ -19,8 +19,8 @@
     "release_date": "Temporal split key; excluded to prevent time-position leakage.",
     "due_date": "Commercial commitment that may encode planning decisions rather than intrinsic duration.",
     "status": "Training eligibility field and constant for completed-job training rows.",
-    "setup_family": "Exact duplicate of product_family in the available demo history.",
-    "priority": "Constant in the available demo history and not informative."
+    "setup_family": "Excluded from the baseline feature contract; duplication is audited per dataset.",
+    "priority": "Excluded from the baseline feature contract; variation is audited per dataset."
   },
   "input_rules": {
     "quantity": "positive number",

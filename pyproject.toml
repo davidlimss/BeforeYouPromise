@@ -30,7 +30,7 @@ dev = [
 ]
 
 [tool.setuptools.packages.find]
-include = ["ai*", "backend*", "optimizer*"]
+include = ["ai*", "backend*", "decision*", "optimizer*"]
 
 [tool.pytest.ini_options]
 addopts = "-q"

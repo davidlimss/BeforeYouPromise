@@ -87,6 +87,26 @@ def test_strong_numeric_ood_forces_low_confidence_fallback(
     assert result.lower_bound <= result.predicted_processing_time <= result.upper_bound
 
 
+def test_larger_quantity_is_re_evaluated_and_does_not_reuse_smaller_prediction(
+    uncertainty_artifacts: Path,
+) -> None:
+    predictor = ProcessingTimePredictor(uncertainty_artifacts)
+
+    smaller = predictor.predict(
+        quantity=400,
+        product_family="A",
+        workcenter="M1",
+    )
+    larger = predictor.predict(
+        quantity=600,
+        product_family="A",
+        workcenter="M1",
+    )
+
+    assert larger.predicted_processing_time > smaller.predicted_processing_time
+    assert larger.upper_bound > smaller.upper_bound
+
+
 def test_mild_extrapolation_remains_visible_without_strong_ood(
     uncertainty_artifacts: Path,
 ) -> None:

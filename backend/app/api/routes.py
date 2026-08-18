@@ -89,7 +89,11 @@ def analyze_order(
         ) from exc
 
     service = AnalyzeOrderService(request.app.state.settings)
-    response = service.analyze(stored.frame, payload)
+    response = service.analyze(
+        stored.frame,
+        payload,
+        input_data_version=stored.dataset_id,
+    )
     logger.info(
         "Order analyzed",
         extra={
